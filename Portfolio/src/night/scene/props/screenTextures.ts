@@ -72,7 +72,8 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, max: number) {
 
 // ── landscape: the playlist ─────────────────────────────────────────────────
 export const PLAYLIST_SIZE = { w: 1100, h: 650 } as const;
-export const PLAYLIST_ROWS = { top: 150, height: 72 } as const;
+// rows shrink to fit when there are more than six projects (the footer sits at h - 30)
+export const PLAYLIST_ROWS = { top: 150, height: Math.min(72, Math.floor(440 / projects.length)) } as const;
 
 /** Row index under a screen UV (v = 1 at the top), or null outside the list. */
 export function playlistRowAt(u: number, v: number) {

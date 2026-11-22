@@ -1,4 +1,4 @@
-// Single source of truth for site copy. Facts come from the Oct 2026 resume only.
+// Single source of truth for site copy. Facts come from the Oct 2026 resume, plus Trendlines (launched Nov 2026).
 // Shared by every redesign branch so content never drifts between themes.
 
 const BASE = import.meta.env.BASE_URL; // always ends with "/"
@@ -158,6 +158,17 @@ export const experience: Experience[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    id: "trendlines",
+    name: "Trendlines",
+    tagline: "A daily game about real data",
+    description:
+      "Draw how a real statistic changed, see the true line trace over yours, then answer one question about why it moved. The static Svelte app is served from my Raspberry Pi through Cloudflare, with a Go and SQLite score service for live rankings. Each night a Python pipeline on the Pi harvests public data (Our World in Data, FRED, Wikipedia) and uses the Claude API to judge the lines, write and fact-check each question, and pick the day's five, under a $5 a month cap.",
+    stack: ["Svelte", "TypeScript", "Go", "SQLite", "Python", "Claude API", "Cloudflare"],
+    status: "live",
+    image: asset("projects/trendlines/1.webp"),
+    links: [{ label: "play", href: "https://playtrendlines.com" }],
+  },
   {
     id: "homelab",
     name: "Homelab",
