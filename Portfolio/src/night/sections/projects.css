@@ -1,0 +1,146 @@
+.ns-projects.project-index {
+  grid-template-columns: clamp(180px, 22vw, 235px) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 36px);
+}
+.project-index > article {
+  min-width: 0;
+  scroll-margin-top: 66px;
+}
+.project-index .ns-playlist { top: 64px; }
+.project-index .ns-playlist__track {
+  grid-template-columns: 2ch 1fr;
+  gap: 12px;
+  padding: 10px 12px;
+  font-size: .93rem;
+}
+.project-index .ns-playlist__track[aria-current] {
+  color: #ffc48d;
+  background: #ffc48d10;
+  box-shadow: inset 2px 0 #ffc48d;
+}
+.air-study {
+  color: var(--ns-lilac);
+  line-height: 1.55;
+}
+.air-study h3.ns-track__name { margin: 10px 0; color: #f6efe0; }
+.air-study h4 {
+  margin: 30px 0 8px;
+  font: 500 clamp(22px, 2.3vw, 30px)/1.2 var(--ns-font-display);
+  color: #f6efe0;
+}
+.air-study p { margin: 0 0 1em; }
+.air-gallery { margin: 20px 0; }
+.air-stage {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 20/9;
+  overflow: hidden;
+  background: #171713;
+  border-radius: 8px;
+}
+.air-stage > img { width: 100%; display: block; }
+.air-layer { position: absolute; inset: 0; }
+/* The original comparison plates include a gutter, titles and legend.
+   Crop the two aligned fields in CSS and preserve the full original on click. */
+.air-layer img {
+  position: absolute;
+  width: 201.667%;
+  max-width: none;
+  height: 112.22%;
+  top: 0;
+  right: 0;
+}
+.air-stage--gis-to-3d img {
+  width: 205.04%;
+  height: 135.07%;
+  top: -16.79%;
+  right: -1.68%;
+}
+.air-layer--left img { right: auto; left: 0; }
+.air-stage--gis-to-3d .air-layer--left img { left: -1.68%; }
+.air-stage input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.air-stage:focus-within { outline: 3px solid #ffc48d; outline-offset: 3px; }
+.air-handle {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  background: #f6efe0;
+  color: #16130f;
+  border-radius: 50%;
+}
+.air-handle::before {
+  content: "";
+  position: absolute;
+  height: 100vh;
+  width: 2px;
+  background: #f6efe0;
+  z-index: -1;
+}
+.air-label {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: #191710dc;
+  color: white;
+  padding: 3px 7px;
+  font: 12px var(--ns-font-mono);
+  pointer-events: none;
+}
+.air-label:last-child { left: auto; right: 8px; }
+.air-picks { display: flex; flex-wrap: wrap; column-gap: 16px; margin: 4px 0 10px; }
+.air-picks button {
+  border: none;
+  background: none;
+  color: var(--ns-lilac);
+  font: 500 .89rem var(--ns-font-body);
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+}
+.air-picks button[aria-pressed="true"], .air-picks button:hover {
+  color: #ffc48d;
+  border-color: currentColor;
+}
+.air-gallery figcaption { font-size: .89rem; }
+.air-gallery small { display: block; margin-top: 6px; color: #bdafa0; font-size: .78rem; }
+.air-study a, .air-study summary { color: #ffc48d; }
+.air-study summary { cursor: pointer; padding: 12px 0; }
+.air-study details { margin: 16px 0; border-block: 1px solid var(--ns-hairline); }
+.air-study :is(button, summary, a):focus-visible { outline: 2px solid #ffc48d; outline-offset: 3px; }
+.air-totals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 18px 0;
+  gap: 6px;
+  padding: 16px 0;
+  border-block: 1px solid var(--ns-hairline);
+  font-size: .8rem;
+}
+.air-totals b { display: block; font: 500 clamp(22px, 3vw, 34px) var(--ns-font-display); color: #ffc48d; }
+.air-process { list-style: decimal-leading-zero; padding-left: 32px; }
+.air-process li { padding: 4px 0 12px 8px; }
+.air-process li::marker { font: 14px var(--ns-font-mono); color: #ffc48d; }
+.air-process strong { display: block; color: #f6efe0; }
+@media (max-width: 800px) {
+  .ns-projects.project-index { grid-template-columns: minmax(0, 1fr); }
+  .project-index .ns-playlist { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-index .ns-playlist__track { padding: 6px; gap: 6px; font-size: .85rem; height: 100%; min-height: 44px; }
+}
+@media (max-width: 400px) {
+  .project-index .ns-playlist__track { grid-template-columns: 1fr; padding-left: 10px; }
+  .project-index .ns-playlist__num { display: none; }
+}
