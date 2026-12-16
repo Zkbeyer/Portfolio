@@ -3,6 +3,10 @@ import { useFrame } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import { Color, InstancedMesh, MathUtils, Matrix4, MeshBasicMaterial, ShaderMaterial, Vector2, type Material } from "three";
 import type { ThreeEvent } from "@react-three/fiber";
+import { drawTrend } from "../../trend/replay";
+import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
+import { useFocus } from "../focus";
+import { LEVELS } from "../lightLevels";
 import { PALETTE } from "../../palette";
 import { ANCHORS, DESK, RISER, type Vec3 } from "../layout";
 import { useSceneTime } from "../../hooks/useSceneTime";
@@ -11,17 +15,17 @@ import { setUniform } from "../window/uniforms";
 import { UV_VERT } from "../window/shaders";
 import { CODE_FRAG } from "./shaders";
 import { Matte } from "./parts";
-import { type CanvasScreen, detailScreen, playlistRowAt, playlistScreen } from "./screenTextures";
+import { type CanvasScreen, makeScreen, detailScreen, playlistRowAt, playlistScreen } from "./screenTextures";
 import { setProjectCursor, useProjectCursor } from "../../ui/projectCursor";
 
 export const SCREEN = { width: 0.66, height: 0.39 } as const;
 const SCREEN2 = { width: 0.34, height: 0.58 } as const;
-const BEZEL_PAD = { side: 0.03, bottom: 0.03, depth: 0.035 } as const;
+const BEZEL_PAD = { side: 0.015, bottom: 0.026, depth: 0.035 } as const;
 const BEZEL = "#2A2724";
 
 type Scheme = { bg: string; hi: string; gutter: string; ident: string; key: string; str: string; num: string; comment: string };
 
-// Main screen: an editor. Second screen: a terminal tailing logs (greens + ambers on near-black).
+// Main screen: an editor. Second screen: an archived puzzle from Trendlines.
 const EDITOR: Scheme = {
   bg: "#1A1B22",
   hi: "#121318",
@@ -32,17 +36,6 @@ const EDITOR: Scheme = {
   num: PALETTE.mustard,
   comment: "#7A7468",
 };
-const TERMINAL: Scheme = {
-  bg: "#121614",
-  hi: "#0C0F0D",
-  gutter: "#3E4A43",
-  ident: "#B9D8C2",
-  key: PALETTE.led,
-  str: "#9FC9B0",
-  num: PALETTE.mustard,
-  comment: "#55665C",
-};
-
 function useCodeMaterial(grid: [number, number], s: Scheme, speed: number) {
   return useDisposable(
     () =>
@@ -91,10 +84,14 @@ function Screen({
   return (
     <group position={center} rotation={[0, rotationY, 0]}>
       <RoundedBox args={[bw, bh, BEZEL_PAD.depth]} radius={0.012} smoothness={3} position={[0, (BEZEL_PAD.side - BEZEL_PAD.bottom) / 2, -BEZEL_PAD.depth / 2 - 0.004]}>
-        <Matte color={BEZEL} roughness={0.55} />
+        <Matte color="#393938" roughness={0.38} metalness={0.32} />
       </RoundedBox>
       <mesh position={[0, 0, 0.0005]} material={material} onPointerMove={onPointerMove} onPointerDown={onPointerMove}>
         <planeGeometry args={[size.width, size.height]} />
+      </mesh>
+      <mesh position={[bw * 0.4, -size.height / 2 - 0.012, -0.003]}>
+        <circleGeometry args={[0.002, 8]} />
+        <meshBasicMaterial color="#9de0ca" />
       </mesh>
       {/* neck + round oak foot */}
       <mesh position={[0, -size.height / 2 - neckH / 2, -0.05]}>
@@ -141,7 +138,7 @@ function useScreenMaterial<T>(make: () => CanvasScreen<T>) {
 }
 
 /**
- * Dual-monitor setup (→ projects): editor on the landscape main screen, a log-tailing terminal on the
+ * Dual-monitor setup (→ projects): editor on the landscape main screen, a Trendlines replay on the
  * portrait second screen angled in from the right, on a walnut riser; keyboard + mouse on a felt mat.
  * Focused, the main screen becomes the project playlist (hover a row or use ↑/↓ to highlight it) and
  * the portrait screen shows the highlighted project.
@@ -150,7 +147,10 @@ export function Monitor({ active = false, mode = "code" }: { active?: boolean; m
   const time = useSceneTime();
   const gain = useRef(1);
   const editor = useCodeMaterial([52, 19], EDITOR, 1);
-  const terminal = useCodeMaterial([28, 44], TERMINAL, 1.7);
+  const focus = useFocus();
+  const reduced = usePrefersReducedMotion();
+  const lastFrame = useRef(-1);
+  const replay = useScreenMaterial(() => makeScreen<number>(560, 955, drawTrend, 9));
   const cursor = useProjectCursor();
   const playlist = useScreenMaterial(() => playlistScreen(cursor));
   const detail = useScreenMaterial(() => detailScreen(cursor));
@@ -161,16 +161,27 @@ export function Monitor({ active = false, mode = "code" }: { active?: boolean; m
     detail.screen.draw(cursor);
   }, [cursor, playlist.screen, detail.screen]);
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     gain.current = MathUtils.damp(gain.current, active ? 1.35 : 1, 6, Math.min(delta, 0.1));
-    for (const m of [editor, terminal]) {
-      setUniform(m, "uTime", time.current);
-      setUniform(m, "uGain", gain.current);
+    const wake = 0.08 + LEVELS.screens * 0.92;
+    setUniform(editor, "uTime", time.current);
+    setUniform(editor, "uGain", gain.current * wake);
+    replay.material.color.setScalar(wake * 0.82);
+    // No uploads when the screen is occluded, hidden, or holding a still.
+    if (!reduced && (!focus || focus === "trend")) {
+      const frame = Math.floor(state.clock.elapsedTime * (focus ? 20 : 10));
+      if (lastFrame.current !== frame) {
+        replay.screen.draw(state.clock.elapsedTime);
+        lastFrame.current = frame;
+      }
+    } else if (reduced && lastFrame.current !== -1) {
+      replay.screen.draw(9);
+      lastFrame.current = -1;
     }
   });
 
   const main = mode === "projects" ? playlist.material : editor;
-  const side = mode === "projects" ? detail.material : terminal;
+  const side = mode === "projects" ? detail.material : replay.material;
   const pick = (e: ThreeEvent<PointerEvent>) => {
     if (mode !== "projects" || !e.uv) return;
     const row = playlistRowAt(e.uv.x, e.uv.y);

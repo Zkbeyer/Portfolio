@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { ANCHORS, type Vec3 } from "./layout";
 
-export type FocusId = "monitor" | "pi" | "plane" | "telescope" | "notebook" | "cassette";
+export type FocusId = "trend" | "monitor" | "pi" | "plane" | "telescope" | "notebook" | "cassette";
 
 export type CameraShot = { position: Vec3; target: Vec3 };
 
@@ -10,12 +10,13 @@ export const BASE_SHOT: CameraShot = { position: [0.05, 1.42, 3.2], target: [0.0
 
 /** Close-up for each interactive object (the "look closer" step; a second click opens its detail panel). */
 export const SHOTS: Record<FocusId, CameraShot> = {
-  monitor: { position: [-0.3, 1.2, -0.15], target: [-0.3, 1.17, -1.34] }, // close enough to read the playlist
-  pi: { position: [-1.4, 2.0, -1.0], target: [-1.4, 1.95, -1.42] }, // the Pi, its status display and the sticky note
+  trend: { position: [-0.35, 1.22, -0.29], target: ANCHORS.monitor2Screen },
+  monitor: { position: [-0.3, 1.2, -0.03], target: [-0.3, 1.17, -1.34] }, // close enough to read the playlist
+  pi: { position: [-1.4, 2.07, -1.01], target: [-1.395, 1.934, -1.45] }, // the Pi, its status display and the sticky note
   plane: { position: [1.74, 1.2, -0.88], target: [1.77, 1.1, -1.52] }, // plane + boarding pass on the sill
-  telescope: { position: [2.22, 1.3, -0.42], target: [2.52, 1.1, -1.0] }, // telescope close-up
-  notebook: { position: [0.2, 1.28, -0.58], target: ANCHORS.notebook }, // close enough to read the resume
-  cassette: { position: [1.35, 1.25, 0.1], target: ANCHORS.cassette },
+  telescope: { position: [1.62, 1.34, -0.14], target: [2.43, 1.02, -1.02] }, // telescope close-up
+  notebook: { position: [0.2, 1.28, -0.72], target: ANCHORS.notebook }, // close enough to read the resume
+  cassette: { position: [1.24, 1.08, -0.56], target: ANCHORS.cassette },
 };
 
 let current: FocusId | null = null;

@@ -9,7 +9,7 @@ const BASE_FOV = 42;
 const MAX_FOV = 70;
 // Half-width of the room (desk + window) that should stay in frame at the base shot.
 const KEEP_HALF_WIDTH = 2.7;
-const PARALLAX = { x: 0.18, y: 0.08 };
+const PARALLAX = { x: 0.105, y: 0.045 };
 /** Horizontal half-FOV (tan) the close-ups were framed at: 42° vertical on a 16:10 screen. */
 const REF_TAN_HALF_H = Math.tan(MathUtils.degToRad(BASE_FOV / 2)) * 1.6;
 
@@ -35,7 +35,7 @@ export function CameraRig() {
   // Responsive FOV: widen on narrow viewports so the desk still reads, capped for portrait.
   useEffect(() => {
     const aspect = size.width / Math.max(1, size.height);
-    portraitShift.current = MathUtils.clamp((1 - aspect) * 0.35, 0, 0.2); // R4: monitors moved left, keep them in a portrait crop
+    portraitShift.current = MathUtils.clamp((aspect - 1) * 0.72, -0.38, 0); // R4: monitors moved left, keep them in a portrait crop
     const distance = new Vector3(...BASE_SHOT.position).distanceTo(new Vector3(...BASE_SHOT.target));
     const halfH = Math.atan(KEEP_HALF_WIDTH / distance);
     const needed = MathUtils.radToDeg(2 * Math.atan(Math.tan(halfH) / aspect));
@@ -73,12 +73,14 @@ export function CameraRig() {
     const py = reduced || focus ? 0 : state.pointer.y * PARALLAX.y;
 
     const shift = focus ? 0 : portraitShift.current;
+    // Keep the desk dominant in portrait without distorting the monitors.
+    const portraitDolly = focus ? 0 : shift * 1.65;
     desiredLook.current.set(shot.target[0] + shift, shot.target[1], shot.target[2]);
-    desiredPos.current.set(shot.position[0] + px + shift, shot.position[1] + py, shot.position[2]);
-    if (focus) desiredPos.current.sub(desiredLook.current).multiplyScalar(closeUpPullback.current).add(desiredLook.current);
+    desiredPos.current.set(shot.position[0] + px + shift, shot.position[1] + py, shot.position[2] + portraitDolly);
+    if (focus) desiredPos.current.sub(desiredLook.current).multiplyScalar(focus === "trend" ? 1 : closeUpPullback.current).add(desiredLook.current);
 
     // Reduced motion: snap instead of easing.
-    const lambda = reduced ? 1e3 : focus ? 3 : 2.4;
+    const lambda = reduced ? 1e3 : focus ? 5.4 : 4.4;
     const dt = Math.min(delta, 0.1);
     pos.current.x = MathUtils.damp(pos.current.x, desiredPos.current.x, lambda, dt);
     pos.current.y = MathUtils.damp(pos.current.y, desiredPos.current.y, lambda, dt);

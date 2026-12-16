@@ -22,7 +22,7 @@ const LAMP = PALETTE.lamp;
 
 export type CanvasScreen<T> = { texture: CanvasTexture; draw: (arg: T) => void; dispose: () => void };
 
-function makeScreen<T>(w: number, h: number, paint: (ctx: CanvasRenderingContext2D, arg: T) => void, initial: T): CanvasScreen<T> {
+export function makeScreen<T>(w: number, h: number, paint: (ctx: CanvasRenderingContext2D, arg: T) => void, initial: T): CanvasScreen<T> {
   const c = document.createElement("canvas");
   c.width = w;
   c.height = h;

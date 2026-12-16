@@ -5,7 +5,8 @@ import { useAudioPlaying } from "../audio/audioStore";
 
 /** Reading order for the sheet; what each object is, in plain words. */
 const ITEMS: { id: HotspotId; title: string; what: string }[] = [
-  { id: "plane", title: "Work", what: "The model plane" },
+  { id: "trend", title: "Trendlines", what: "The daily graph game" },
+  { id: "plane", title: "Airfields", what: "Boeing capstone" },
   { id: "monitor", title: "Projects", what: "The monitors" },
   { id: "pi", title: "Homelab", what: "The Pi on the shelf" },
   { id: "telescope", title: "About", what: "The telescope" },
@@ -47,7 +48,7 @@ export function RoomSheet({ open, onClose, still = false }: { open: boolean; onC
     const panel = HOTSPOTS[id].panel;
     if (id === "cassette") activateHotspot(id);
     else if (!still) focusOn(id);
-    else if (panel) goToPanel(panel);
+    else if (panel && id !== "trend" && id !== "plane") goToPanel(panel);
     else openFocused(id);
   };
 

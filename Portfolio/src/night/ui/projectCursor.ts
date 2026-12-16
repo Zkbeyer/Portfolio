@@ -33,6 +33,7 @@ export function useProjectCursor() {
 }
 
 export const STATUS_LABEL: Record<string, string> = {
+  delivered: "Delivered",
   running: "Running",
   live: "Live",
   active: "Active",

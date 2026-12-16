@@ -24,8 +24,9 @@ import { Dimmable } from "../LightDriver";
 const offset = (a: Vec3, dx: number, dy: number, dz: number): Vec3 => [a[0] + dx, a[1] + dy, a[2] + dz];
 
 // Generous hit boxes around each interactive prop (world space, see layout.ts).
-const HIT: Record<"monitor" | "pi" | "notebook" | "cassette" | "telescope" | "plane", HitBox> = {
-  monitor: { center: ANCHORS.monitorsCenter, size: [1.5, 0.72, 0.26] },
+const HIT: Record<"trend" | "monitor" | "pi" | "notebook" | "cassette" | "telescope" | "plane", HitBox> = {
+  monitor: { center: ANCHORS.monitorScreen, size: [0.85, 0.58, 0.19] },
+  trend: { center: ANCHORS.monitor2Screen, size: [0.41, 0.66, 0.22] },
   pi: { center: offset(ANCHORS.pi, -0.09, 0.05, 0), size: [0.42, 0.2, 0.2] }, // Pi + its status display
   notebook: { center: offset(ANCHORS.notebook, 0, 0.03, 0), size: [0.44, 0.08, 0.34] },
   plane: { center: offset(ANCHORS.modelPlane, 0.12, 0.08, 0.03), size: [0.54, 0.18, 0.26] }, // plane + boarding pass
@@ -45,8 +46,11 @@ export function Props() {
 
   return (
     <group>
-      <Hotspot id="monitor" hit={HIT.monitor} labelAt={offset(ANCHORS.monitorsCenter, 0, 0.45, 0)}>
+      <Hotspot id="monitor" hit={HIT.monitor} labelAt={offset(ANCHORS.monitorScreen, 0, 0.34, 0)}>
         <Monitor active={monitorActive} mode={focus === "monitor" ? "projects" : "code"} />
+      </Hotspot>
+      <Hotspot id="trend" hit={HIT.trend} labelAt={offset(ANCHORS.monitor2Screen, 0, 0.42, 0)}>
+        <group />
       </Hotspot>
       <Hotspot id="pi" hit={HIT.pi} labelAt={offset(ANCHORS.pi, 0, 0.2, 0.02)}>
         <Pi focused={focus === "pi"} />

@@ -18,7 +18,7 @@ import {
 export type HitBox = { center: Vec3; size: Vec3 };
 
 // Proxy material: raycastable but never drawn (no colour or depth writes, so no sorting issues).
-const proxyMaterial = { transparent: true, opacity: 0, depthWrite: false, colorWrite: false } as const;
+const proxyMaterial = { transparent: true, visible: false, opacity: 0, depthWrite: false, colorWrite: false } as const;
 
 const GLOW = new Color(PALETTE.lamp);
 /** Emissive added at full hover: enough to read as "lamp-lit", not enough to trip Bloom (>1.0). */
@@ -42,8 +42,9 @@ function collectLit(group: Group): Lit[] {
 }
 
 export function HotspotLabel({ id, position, text, active }: { id: HotspotId; position: Vec3; text?: string; active: boolean }) {
-  const focused = useFocus() === id;
-  const label = text ?? (focused ? HOTSPOTS[id].focusLabel : undefined) ?? HOTSPOTS[id].label;
+  const focus = useFocus();
+  if (focus) return null;
+  const label = text ?? HOTSPOTS[id].label;
   return (
     <Html position={position} center zIndexRange={[20, 0]} pointerEvents="none" className="night-label-anchor">
       <span className={`night-label hand${active ? " is-active" : ""}`} data-hotspot={id}>

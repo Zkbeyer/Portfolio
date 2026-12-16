@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { setProjectCursor } from "../ui/projectCursor";
 import { person, projects } from "../../content/site";
 import { toggleAudio } from "../audio/audioStore";
 import { focusOn, getFocus, useFocus, type FocusId } from "./focus";
@@ -34,6 +35,14 @@ export type HotspotInfo = {
 };
 
 export const HOTSPOTS: Record<HotspotId, HotspotInfo> = {
+  trend: {
+    id: "trend",
+    label: "Trendlines",
+    hint: "Can you draw a trend from memory?",
+    focusHint: "Puzzle 01 · How popular was the name Jennifer?",
+    openLabel: "Explore Trendlines",
+    panel: "projects",
+  },
   monitor: {
     id: "monitor",
     label: "projects",
@@ -55,12 +64,12 @@ export const HOTSPOTS: Record<HotspotId, HotspotInfo> = {
   },
   plane: {
     id: "plane",
-    label: "work",
-    hint: `The model plane: where I’ve worked, and ${person.next.org} next.`,
-    focusHint: `Boarding pass: Mizzou to ${person.next.org}, ${person.next.when}. Click again for the whole trip.`,
-    focusLabel: "open work ↗",
-    panel: "work",
-    openLabel: "Open work",
+    label: "airfields",
+    hint: "Explore three St. Louis airfields built for flight simulation.",
+    focusHint: "From GIS surveys to a three-dimensional airfield.",
+    focusLabel: "airfield project ↗",
+    panel: "projects",
+    openLabel: "Explore airfields",
   },
   telescope: {
     id: "telescope",
@@ -111,13 +120,15 @@ export function openFocused(id: HotspotId) {
     window.open(person.links.resume, "_blank", "noopener");
     return;
   }
+  if (id === "trend") setProjectCursor(0);
+  if (id === "plane") setProjectCursor(1);
   const panel = HOTSPOTS[id].panel;
   if (panel) openPanel(panel);
 }
 
 /** The object that leads to a panel (nav links and #hash deep links focus it behind the panel). */
 export function hotspotForPanel(panel: PanelId): HotspotId {
-  return (Object.keys(HOTSPOTS) as HotspotId[]).find((id) => HOTSPOTS[id].panel === panel) ?? "notebook";
+  return { projects: "monitor", work: "plane", about: "telescope", homelab: "pi" }[panel] as HotspotId;
 }
 
 /** Jump straight to a panel (nav link, deep link): focus its object in the room, then open the panel. */
