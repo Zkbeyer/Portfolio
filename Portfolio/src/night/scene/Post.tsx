@@ -8,10 +8,10 @@ import { BlendFunction, ToneMappingMode } from "postprocessing";
 export function Post({ multisampling = 4 }: { multisampling?: number }) {
   return (
     <EffectComposer multisampling={multisampling}>
-      <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.2} intensity={0.85} radius={0.7} />
+      <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.2} intensity={0.56} radius={0.7} />
       <ToneMapping mode={ToneMappingMode.NEUTRAL} />
-      <Vignette offset={0.28} darkness={0.72} />
-      <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.25} />
+      <Vignette offset={0.28} darkness={0.52} />
+      <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.105} />
     </EffectComposer>
   );
 }

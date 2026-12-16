@@ -169,7 +169,6 @@ function LavaLamp() {
         <cylinderGeometry args={[0.008, 0.018, 0.03, 20]} />
         <meshStandardMaterial color={PALETTE.brass} metalness={0.8} roughness={0.35} />
       </mesh>
-      <pointLight position={[0, 0.17, 0.08]} color={PALETTE.accentSoft} intensity={0.9} distance={1.1} decay={2} />
     </group>
   );
 }
@@ -194,7 +193,7 @@ function MushroomLamp() {
         <circleGeometry args={[0.085, 32]} />
         <meshBasicMaterial color={new Color("#FFC08A").multiplyScalar(2)} toneMapped={false} side={2} />
       </mesh>
-      <pointLight position={[0, 0.1, 0.06]} color="#FF8A4A" intensity={1.1} distance={1.4} decay={2} />
+      <pointLight position={[0, 0.1, 0.06]} color="#FF8A4A" intensity={0.63} distance={1.4} decay={2} />
     </group>
   );
 }

@@ -43,7 +43,7 @@ body {
   height: 100svh;
   min-height: 520px;
   overflow: hidden;
-  /* the room with the lights off while the 3D chunk loads (the lamps flicker on once it's ready) */
+  /* initial backdrop */
   background: #0c0a09;
 }
 
@@ -86,13 +86,7 @@ body {
   .night-boot { animation: none; opacity: 0.5; }
 }
 
-.night-nav__bulb {
-  flex: none;
-}
-.night-nav__lights[aria-pressed="false"] {
-  color: var(--ns-lamp);
-  opacity: 1;
-}
+
 
 /* ── top bar: name + nav ───────────────────────────────────────────────── */
 

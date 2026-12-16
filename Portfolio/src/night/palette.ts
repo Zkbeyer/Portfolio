@@ -10,7 +10,7 @@ export const PALETTE = {
   charcoal: "#2E2B28",
   ink: "#24221F",
   // woods
-  walnut: "#3E2618",
+  walnut: "#65432E",
   walnutDark: "#2A190F",
   oak: "#7A5236", // "accent wood": darker than natural oak, per Zack
   oakLight: "#8C6440",
@@ -24,7 +24,7 @@ export const PALETTE = {
   olive: "#7C7F45",
   sage: "#9DA88C",
   // light + screens
-  lamp: "#FFC98A",
+  lamp: "#FFDBA6",
   screen: "#9CC3FF",
   led: "#8CFFB0",
   piRed: "#C4505E",
@@ -37,15 +37,15 @@ export const PALETTE = {
   wallShade: "#A89A86",
   frame: "#7A5236",
   shelf: "#7A5236",
-  deskTop: "#3E2618",
+  deskTop: "#65432E",
   deskFront: "#2A190F",
   shadowPurple: "#2A190F",
   deep2: "#1A1530",
   deep3: "#16122A",
-  // window view (round 4): warm night to match the room — near-black umber sky, rust glow on the horizon
-  skyTop: "#0B0C10",
-  skyMid: "#1C1A1C",
-  skyLow: "#6E3424",
+  // window view (round 4): blue hour above a warm horizon
+  skyTop: "#101E3A",
+  skyMid: "#345377",
+  skyLow: "#AE7970",
   moon: "#F2DCB8",
   cityLight: "#F5B971",
 } as const;

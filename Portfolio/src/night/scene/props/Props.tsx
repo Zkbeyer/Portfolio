@@ -20,7 +20,6 @@ import { StaticMerge } from "../StaticMerge";
 import { AccentChair, HangingPlant, PaperFloorLamp } from "./BoardExtras";
 import type { Vec3 } from "../layout";
 import { Dimmable } from "../LightDriver";
-import { LightSwitch } from "./LightSwitch";
 
 const offset = (a: Vec3, dx: number, dy: number, dz: number): Vec3 => [a[0] + dx, a[1] + dy, a[2] + dz];
 
@@ -83,7 +82,6 @@ export function Props() {
       <Dimmable group="floor">
         <PaperFloorLamp />
       </Dimmable>
-      <LightSwitch />
       <Plant />
       <Mug />
       <Dimmable group="accent">

@@ -19,8 +19,8 @@ function WindowLight() {
     seen.current = version;
     dir.current.color.copy(sky.light);
     fill.current.color.copy(sky.light);
-    dir.current.intensity = 0.3 * sky.lightI;
-    fill.current.intensity = 1.1 * sky.lightI;
+    dir.current.intensity = 0.68 * sky.lightI;
+    fill.current.intensity = 1.75 * sky.lightI;
   });
   return (
     <>
@@ -33,7 +33,7 @@ function WindowLight() {
 /**
  * Dark room, small lamps only (Zack): the desk lamp is the key, light from the window, monitor fill and a
  * very dim environment. The accent lamps carry their own lights in props/AccentLamps.tsx. Each group is
- * wrapped in <Dimmable> so the intro flicker and the light switch can drive it (LightDriver.tsx).
+ * wrapped in <Dimmable> so the entrance can drive it (LightDriver.tsx).
  */
 export function Lighting() {
   const lampTarget = useMemo(() => new Object3D(), []);
@@ -45,7 +45,7 @@ export function Lighting() {
   return (
     <>
       <Dimmable group="ambient">
-        <hemisphereLight args={["#6C7894", "#2A1C14", 0.16]} />
+        <hemisphereLight args={["#D8E4FF", "#B59276", 0.59]} />
       </Dimmable>
 
       {/* desk lamp key */}
@@ -55,23 +55,23 @@ export function Lighting() {
           position={ANCHORS.lampHead}
           target={lampTarget}
           color={PALETTE.lamp}
-          intensity={5}
+          intensity={3.25}
           angle={0.8}
           penumbra={0.85}
           distance={6}
           decay={2}
         />
-        <pointLight position={[ANCHORS.lampHead[0], ANCHORS.lampHead[1] - 0.15, ANCHORS.lampHead[2] + 0.1]} color={PALETTE.lamp} intensity={2.2} distance={2.6} decay={2} />
+        <pointLight position={[ANCHORS.lampHead[0], ANCHORS.lampHead[1] - 0.15, ANCHORS.lampHead[2] + 0.1]} color={PALETTE.lamp} intensity={1.45} distance={2.35} decay={2} />
       </Dimmable>
 
       <WindowLight />
 
       {/* glow from both monitors */}
       <Dimmable group="screens">
-        <pointLight position={[ANCHORS.monitorsCenter[0], ANCHORS.monitorsCenter[1], ANCHORS.monitorsCenter[2] + 0.35]} color={PALETTE.screen} intensity={2.2} distance={2.4} decay={2} />
+        <pointLight position={[ANCHORS.monitorsCenter[0], ANCHORS.monitorsCenter[1], ANCHORS.monitorsCenter[2] + 0.35]} color={PALETTE.screen} intensity={0.94} distance={1.8} decay={2} />
       </Dimmable>
 
-      <Environment files={nightHdr} environmentIntensity={0.1} />
+      <Environment files={nightHdr} environmentIntensity={0.24} />
     </>
   );
 }

@@ -1,6 +1,5 @@
 import { isAudioPlaying, readAudioPref, setAudioPlaying, subscribeAudio } from "./audioStore";
 import { PLAYLIST, shuffledOrder } from "./playlist";
-import { isLightsOn, subscribeLights } from "../scene/lights";
 
 /**
  * The audio engine behind the turntable: procedural rain (WebAudio, no file) + a shuffled lo-fi
@@ -28,8 +27,6 @@ const PRELOAD_AHEAD = 15;
 const SILENCE = "data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA";
 
 const MASTER = 0.9;
-/** Rain level with the lights off: the room goes quiet, so the rain seems louder. */
-const RAIN_DARK = 1.7;
 const SFX = 0.55;
 const MUSIC = 0.5;
 const FADE_IN = 1.2;
@@ -45,7 +42,7 @@ type Graph = {
   music: GainNode;
   noise: AudioBuffer;
   decks: [Deck, Deck];
-  /** One-shot sound effects (switch, paper, needle…) — straight to the speakers, not faded with the music. */
+  /** One-shot sound effects (paper, needle…) — straight to the speakers, not faded with the music. */
   sfx: GainNode;
 };
 
@@ -90,7 +87,7 @@ function build(): Graph | null {
 
   // --- rain bed ---
   const rain = ctx.createGain();
-  rain.gain.value = isLightsOn() ? 1 : RAIN_DARK;
+  rain.gain.value = 1;
   rain.connect(master);
 
   const noise = makeNoise(ctx, 4);
@@ -382,13 +379,6 @@ export function initAudioEngine() {
   if (started || typeof window === "undefined") return;
   started = true;
   subscribeAudio(() => (isAudioPlaying() ? start() : stop()));
-  subscribeLights(() => {
-    const g = graph;
-    if (!g) return;
-    const now = g.ctx.currentTime;
-    g.rain.gain.cancelScheduledValues(now);
-    g.rain.gain.setTargetAtTime(isLightsOn() ? 1 : RAIN_DARK, now, 0.35);
-  });
   document.addEventListener("visibilitychange", onVisibility);
 
   if (!readAudioPref()) return;
@@ -411,7 +401,7 @@ export function initAudioEngine() {
 // All synthesized here (no files, nothing to license): short noise bursts through filters + a few
 // sine/square blips. They only play while sound is on.
 
-export type Sfx = "switch" | "paper" | "needle-drop" | "needle-lift" | "beep" | "ratchet" | "keys";
+export type Sfx = "paper" | "needle-drop" | "needle-lift" | "beep" | "ratchet" | "keys";
 
 /** One filtered noise burst. */
 function burst(g: Graph, t: number, o: { dur: number; gain: number; type: BiquadFilterType; freq: number; q?: number; pan?: number; to?: AudioNode }) {
@@ -453,11 +443,6 @@ function sfxNow(g: Graph, name: Sfx) {
   const t = g.ctx.currentTime + 0.01;
   const r = Math.random;
   switch (name) {
-    case "switch": // rocker switch: two clicks and a little body
-      burst(g, t, { dur: 0.008, gain: 0.55, type: "highpass", freq: 2600 });
-      tone(g, t, { freq: 160, to: 90, dur: 0.05, gain: 0.18 });
-      burst(g, t + 0.038, { dur: 0.006, gain: 0.25, type: "highpass", freq: 3400 });
-      break;
     case "paper": // a page lifted: a few soft grains of rustle
       for (let i = 0; i < 7; i++)
         burst(g, t + r() * 0.32, { dur: 0.03 + r() * 0.05, gain: 0.05 + r() * 0.09, type: "bandpass", freq: 2200 + r() * 2600, q: 0.8, pan: (r() - 0.5) * 0.5 });

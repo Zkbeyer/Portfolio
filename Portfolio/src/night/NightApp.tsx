@@ -46,8 +46,7 @@ export default function NightApp() {
   return (
     <main className="night">
       <section className="night-hero" aria-label="Intro" inert={panel !== null}>
-        {/* With WebGL the room starts dark and the lamps flicker on once it has loaded (the dark room is the
-            loading screen). The poster is only for browsers without WebGL. */}
+        {/* Keep the shell available while the room loads. */}
         <div
           className="night-hero__stage"
           aria-hidden="true"
@@ -60,7 +59,7 @@ export default function NightApp() {
               </Suspense>
             </CanvasBoundary>
           )}
-          {room && intro === "waiting" && <p className="night-boot hand">finding the light switch…</p>}
+          {room && intro === "waiting" && <p className="night-boot hand">Entering the studio…</p>}
         </div>
         <header className="night-top">
           <div className="night-top__id">
