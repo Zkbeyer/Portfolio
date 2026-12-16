@@ -49,8 +49,8 @@ export function Props() {
       <Hotspot id="monitor" hit={HIT.monitor} labelAt={offset(ANCHORS.monitorScreen, 0, 0.34, 0)}>
         <Monitor active={monitorActive} mode={focus === "monitor" ? "projects" : "code"} />
       </Hotspot>
-      <Hotspot id="trend" hit={HIT.trend} labelAt={offset(ANCHORS.monitor2Screen, 0, 0.42, 0)}>
-        <group />
+      <Hotspot id={focus === "monitor" ? "monitor" : "trend"} hit={HIT.trend} labelAt={offset(ANCHORS.monitor2Screen, 0, 0.42, 0)}>
+
       </Hotspot>
       <Hotspot id="pi" hit={HIT.pi} labelAt={offset(ANCHORS.pi, 0, 0.2, 0.02)}>
         <Pi focused={focus === "pi"} />

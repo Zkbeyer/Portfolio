@@ -1,13 +1,14 @@
+import { StaticMerge } from "../StaticMerge";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
-import { CanvasTexture, CatmullRomCurve3, Color, MathUtils, MeshBasicMaterial, PointLight, SRGBColorSpace, Vector3 } from "three";
+import { CanvasTexture, CatmullRomCurve3, Color, MathUtils, MeshBasicMaterial, SRGBColorSpace, Vector3 } from "three";
 import { PALETTE } from "../../palette";
 import { ANCHORS, DESK, SHELF, WALL_Z } from "../layout";
 import { useSceneTime } from "../../hooks/useSceneTime";
 import { useDisposable } from "../../hooks/useDisposable";
 import { Matte } from "./parts";
-import { HOMELAB_PODS, PLAYLIST_SIZE, homelabScreen } from "./screenTextures";
+import { ROUTE, PLAYLIST_SIZE, homelabScreen } from "./screenTextures";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 
 const CASE = { w: 0.13, h: 0.046, d: 0.095 } as const;
@@ -41,7 +42,7 @@ function stickyTexture() {
     ctx.font = '600 44px "Caveat", "Segoe Print", cursive';
     ctx.fillText("homelab", 26, 92);
     ctx.font = '600 38px "Caveat", "Segoe Print", cursive';
-    ctx.fillText("status: running", 22, 150);
+    ctx.fillText("Trendlines", 22, 150);
     ctx.fillStyle = PALETTE.led;
     ctx.beginPath();
     ctx.arc(222, 138, 9, 0, Math.PI * 2);
@@ -53,33 +54,29 @@ function stickyTexture() {
   return tex;
 }
 
-/**
- * The homelab: a Raspberry Pi 5 in the red-and-white case on the shelf with a little status display
- * beside it (kubectl get pods), a cable down the wall and a sticky note ("status: running") on the shelf edge. The LED is a steady green with activity flicker.
- */
-/** Little 5" status display beside the Pi (the homelab's "look closer" content). */
+/** Stylized enclosure. The display illustrates routing rather than reporting host telemetry. */
 const DISPLAY = { w: 0.14, x: -0.16, tilt: -0.22 } as const;
 
 function PiDisplay({ focused }: { focused: boolean }) {
   const reduced = usePrefersReducedMotion();
-  const [screen] = useState(() => homelabScreen(HOMELAB_PODS.length));
+  const [screen] = useState(() => homelabScreen(ROUTE.length));
   const material = useDisposable(
     () => new MeshBasicMaterial({ map: screen.texture, toneMapped: false, color: new Color(0.9, 0.9, 0.9) }),
     [],
   );
   useEffect(() => () => screen.dispose(), [screen]);
 
-  // on focus the terminal "prints" again, one pod per beat (the Pi LED flashes with each line)
+  // on focus the terminal "prints" again, one step per beat (the Pi LED flashes with each line)
   useEffect(() => {
     if (!focused || reduced) {
-      screen.draw(HOMELAB_PODS.length);
+      screen.draw(ROUTE.length);
       return;
     }
     screen.draw(0);
-    const timers = Array.from({ length: HOMELAB_PODS.length }, (_, i) =>
+    const timers = Array.from({ length: ROUTE.length }, (_, i) =>
       window.setTimeout(() => {
         screen.draw(i + 1);
-        window.dispatchEvent(new CustomEvent("night:pod-line"));
+        window.dispatchEvent(new CustomEvent("night:route-step"));
       }, 650 + i * 380),
     );
     return () => timers.forEach(window.clearTimeout);
@@ -109,7 +106,6 @@ function PiDisplay({ focused }: { focused: boolean }) {
 export function Pi({ focused = false }: { focused?: boolean }) {
   const time = useSceneTime();
   const [x, y, z] = ANCHORS.pi;
-  const light = useRef<PointLight>(null);
   const pulse = useRef(0);
 
   const base = useMemo(() => new Color(PALETTE.led), []);
@@ -119,8 +115,8 @@ export function Pi({ focused = false }: { focused?: boolean }) {
   useEffect(() => {
     if (!focused) return;
     const onLine = () => (pulse.current = 1);
-    window.addEventListener("night:pod-line", onLine);
-    return () => window.removeEventListener("night:pod-line", onLine);
+    window.addEventListener("night:route-step", onLine);
+    return () => window.removeEventListener("night:route-step", onLine);
   }, [focused]);
 
   const cable = useMemo(
@@ -139,11 +135,6 @@ export function Pi({ focused = false }: { focused?: boolean }) {
     pulse.current = MathUtils.damp(pulse.current, 0, 7, Math.min(delta, 0.1));
     const level = ledLevel(time.current, pulse.current);
     led.color.copy(base).multiplyScalar(level);
-    const l = light.current;
-    if (l) {
-      l.color.copy(base);
-      l.intensity = 0.022 * level;
-    }
   });
 
   return (
@@ -158,6 +149,7 @@ export function Pi({ focused = false }: { focused?: boolean }) {
         <RoundedBox args={[CASE.w + 0.001, LID_H, CASE.d + 0.001]} radius={0.005} smoothness={2} position={[0, CASE.h - LID_H / 2, 0]}>
           <Matte color={LID} roughness={0.5} />
         </RoundedBox>
+        <StaticMerge>
         {/* fan grille on the lid */}
         <mesh position={[0.012, CASE.h + 0.0006, -0.004]} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[0.012, 0.022, 24]} />
@@ -167,22 +159,41 @@ export function Pi({ focused = false }: { focused?: boolean }) {
           <circleGeometry args={[0.012, 20]} />
           <Matte color={PORT} />
         </mesh>
-        {/* front ports: 2× USB stacks + ethernet */}
-        {[-0.012, 0.016].map((px) => (
-          <mesh key={px} position={[px, 0.015, CASE.d / 2 + 0.0006]}>
-            <planeGeometry args={[0.016, 0.017]} />
-            <Matte color={PORT} />
+        {[-2, -1, 0, 1, 2].map((i) => (
+          <mesh key={i} position={[0.012 + i * 0.004, CASE.h + 0.001, -0.004]}>
+            <boxGeometry args={[0.0016, 0.001, 0.024]} />
+            <Matte color={LID} />
           </mesh>
         ))}
-        <mesh position={[0.045, 0.015, CASE.d / 2 + 0.0006]}>
-          <planeGeometry args={[0.019, 0.018]} />
+        {[-0.027, -0.011, 0.005, 0.021].map((px, i) => (
+          <group key={px} position={[px, 0.016, CASE.d / 2]}>
+            <mesh>
+              <boxGeometry args={[0.014, 0.015, 0.006]} />
+              <Matte color="#dddcd3" metalness={0.8} roughness={0.29} />
+            </mesh>
+            <mesh position={[0, 0, 0.0032]}>
+              <boxGeometry args={[0.011, 0.011, 0.0006]} />
+              <Matte color={PORT} />
+            </mesh>
+            <mesh position={[0, 0.0025, 0.0036]}>
+              <boxGeometry args={[0.01, 0.002, 0.001]} />
+              <Matte color={i < 2 ? "#507db8" : "#b3ad9d"} />
+            </mesh>
+          </group>
+        ))}
+        <mesh position={[0.045, 0.017, 0.05]}>
+          <boxGeometry args={[0.023, 0.019, 0.006]} />
+          <Matte color="#bdb9ad" metalness={0.7} roughness={0.3} />
+        </mesh>
+        <mesh position={[0.045, 0.017, 0.0532]}>
+          <planeGeometry args={[0.018, 0.015]} />
           <Matte color={PORT} />
         </mesh>
+        </StaticMerge>
         {/* status LED */}
         <mesh position={[-0.048, 0.017, CASE.d / 2 + 0.002]} material={led}>
           <sphereGeometry args={[0.0045, 10, 8]} />
         </mesh>
-        <pointLight ref={light} position={[-0.048, 0.02, CASE.d / 2 + 0.03]} distance={0.45} decay={2} />
       </group>
       {/* sticky note on the shelf's front edge, just under the Pi */}
       <mesh position={[x - 0.02, SHELF.center[1] + 0.0225 - 0.037, SHELF.center[2] + SHELF.depth / 2 + 0.003]} rotation={[0, 0, -0.06]}>

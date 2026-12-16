@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
-import { AdditiveBlending, Color, Object3D, ShaderMaterial, SpotLight, Vector2 } from "three";
+import { AdditiveBlending, Color, Object3D, ShaderMaterial, Vector2 } from "three";
 import { PALETTE } from "../../palette";
 import { ANCHORS, CONSOLE, SHELF, WALL_Z, type Vec3 } from "../layout";
 import { useSceneTime } from "../../hooks/useSceneTime";
@@ -47,14 +47,6 @@ function SunsetLamp() {
   const time = useSceneTime();
   const { center, radius } = ACCENT.sunsetDisc;
   const [lx, ly, lz] = ACCENT.sunsetLamp;
-  const spot = useRef<SpotLight>(null);
-  const target = useMemo(() => new Object3D(), []);
-  useEffect(() => {
-    target.position.set(...center);
-    target.updateMatrixWorld();
-    if (spot.current) spot.current.target = target;
-  }, [target, center]);
-
   const material = useDisposable(
     () =>
       new ShaderMaterial({
@@ -109,7 +101,6 @@ function SunsetLamp() {
           <meshBasicMaterial color={new Color("#FF7A3A").multiplyScalar(3)} toneMapped={false} />
         </mesh>
       </group>
-      <spotLight ref={spot} position={head} color="#FF5A2A" intensity={1.4} angle={0.3} penumbra={0.7} distance={3} decay={2} />
     </group>
   );
 }
@@ -206,7 +197,7 @@ uniform vec2 uAspect;
 varying vec2 vUv;
 void main() {
   vec2 p = (vUv - 0.5) * uAspect;
-  float g = exp(-dot(p, p) * 5.0);
+  float g = exp(-dot(p, p) * 6.0) * (1.0 - smoothstep(0.26, 0.5, abs(p.y)));
   gl_FragColor = vec4(uColor * g, 1.0);
 }
 `;
@@ -224,7 +215,7 @@ function BiasGlow() {
         depthWrite: false,
         toneMapped: false,
         uniforms: {
-          uColor: { value: new Color(PALETTE.accent).multiplyScalar(0.4) },
+          uColor: { value: new Color("#96c1de").multiplyScalar(0.19) },
           uAspect: { value: new Vector2(size[0] / size[1], 1) },
         },
       }),

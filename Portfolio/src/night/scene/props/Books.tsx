@@ -37,6 +37,10 @@ export function Books() {
             <boxGeometry args={[b.w, b.h, b.d]} />
             <Matte color={b.color} roughness={0.8} />
           </mesh>
+          <mesh position={[b.lean ? b.w / 2 : 0, b.h / 2, -0.002]}>
+            <boxGeometry args={[b.w - 0.006, b.h + 0.001, b.d - 0.011]} />
+            <Matte color="#D8CCAD" roughness={0.96} />
+          </mesh>
           {/* spine band */}
           <mesh position={[b.lean ? b.w / 2 : 0, b.h * 0.78, b.d / 2 + 0.0005]}>
             <planeGeometry args={[b.w * 0.9, 0.012]} />

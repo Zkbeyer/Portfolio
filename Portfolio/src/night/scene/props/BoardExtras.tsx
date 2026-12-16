@@ -1,3 +1,4 @@
+import { Leaves } from "./Leaves";
 import { useMemo } from "react";
 import { RoundedBox } from "@react-three/drei";
 import { CatmullRomCurve3, Vector3 } from "three";
@@ -167,24 +168,14 @@ export function HangingPlant() {
         <cylinderGeometry args={[0.085, 0.06, 0.13, 22]} />
         <Matte color="#B5603E" roughness={0.9} />
       </mesh>
-      {crown.map((l, i) => (
-        <mesh key={i} position={l.p} rotation={l.rot} scale={[l.s, l.s * 0.18, l.s * 0.7]}>
-          <sphereGeometry args={[1, 10, 6]} />
-          <Matte color={l.color} roughness={0.7} />
-        </mesh>
-      ))}
+      <Leaves leaves={crown} />
       {vines.map((v, i) => (
         <group key={i}>
           <mesh>
             <tubeGeometry args={[v.curve, 24, 0.0025, 5, false]} />
             <Matte color="#4D7A5C" />
           </mesh>
-          {v.leaves.map((l, j) => (
-            <mesh key={j} position={l.p} rotation={l.rot} scale={[l.s, l.s * 0.18, l.s * 0.7]}>
-              <sphereGeometry args={[1, 10, 6]} />
-              <Matte color={l.color} roughness={0.7} />
-            </mesh>
-          ))}
+          <Leaves leaves={v.leaves} />
         </group>
       ))}
     </group>

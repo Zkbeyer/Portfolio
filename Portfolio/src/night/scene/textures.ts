@@ -104,3 +104,28 @@ export function rugTexture(seed = 5) {
   }
   return finish(c);
 }
+
+/** Quarter-sawn grain. Long, gently deflected fibres follow the board rather than world space. */
+export function grain(vertical = false) {
+  const { c, ctx } = canvas(vertical ? 96 : 1024, vertical ? 1024 : 384);
+  if (vertical) {
+    ctx.translate(96, 0);
+    ctx.rotate(Math.PI / 2);
+    ctx.scale(1, 0.25);
+  }
+  const rand = seeded(113);
+  ctx.fillStyle = "#e6d9c8";
+  ctx.fillRect(0, 0, 1024, 384);
+  for (let i = 0; i < 1300; i++) {
+    const y = rand() * 410 - 12;
+    const x = rand() * 1250 - 700;
+    const bend = Math.sin(y / 31) * 15;
+    ctx.lineWidth = i < 60 ? 3 + rand() * 7 : 0.35 + rand();
+    ctx.strokeStyle = rand() > 0.46 ? "rgba(85,45,22,.16)" : "rgba(255,250,240,.23)";
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.bezierCurveTo(330, y + bend, 650, y - bend, x + 520 + rand() * 820, y);
+    ctx.stroke();
+  }
+  return finish(c);
+}

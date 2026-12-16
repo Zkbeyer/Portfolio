@@ -10,7 +10,7 @@ export const BASE_SHOT: CameraShot = { position: [0.05, 1.42, 3.2], target: [0.0
 
 /** Close-up for each interactive object (the "look closer" step; a second click opens its detail panel). */
 export const SHOTS: Record<FocusId, CameraShot> = {
-  trend: { position: [-0.35, 1.22, -0.29], target: ANCHORS.monitor2Screen },
+  trend: { position: [-0.42, 1.22, -0.15], target: ANCHORS.monitor2Screen },
   monitor: { position: [-0.3, 1.2, -0.03], target: [-0.3, 1.17, -1.34] }, // close enough to read the playlist
   pi: { position: [-1.4, 2.07, -1.01], target: [-1.395, 1.934, -1.45] }, // the Pi, its status display and the sticky note
   plane: { position: [1.74, 1.2, -0.88], target: [1.77, 1.1, -1.52] }, // plane + boarding pass on the sill

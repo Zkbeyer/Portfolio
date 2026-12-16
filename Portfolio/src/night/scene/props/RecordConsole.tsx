@@ -1,3 +1,4 @@
+import { grain } from "../textures";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
@@ -48,6 +49,7 @@ function Vinyl({ x0, x1, y0, z }: { x0: number; x1: number; y0: number; z: numbe
  * left, two sliding doors with an accent stripe, tapered legs. The turntable sits on top (see Turntable).
  */
 export function RecordConsole() {
+  const wood = useDisposable(grain, []);
   const bodyY = LEG_H + BODY_H / 2;
   const front = CONSOLE.z + CONSOLE.depth / 2;
   const cubbyW = W * 0.42;
@@ -65,7 +67,7 @@ export function RecordConsole() {
     <group>
       {/* carcass: top, bottom, sides, back, divider */}
       <RoundedBox args={[W, 0.03, CONSOLE.depth]} radius={0.008} smoothness={2} position={[CX, CONSOLE.topY - 0.015, CONSOLE.z]}>
-        <Matte color={PALETTE.walnut} roughness={0.55} />
+        <meshStandardMaterial map={wood} color="#79523b" roughness={0.47} />
       </RoundedBox>
       <mesh position={[CX, LEG_H + 0.015, CONSOLE.z]}>
         <boxGeometry args={[W, 0.03, CONSOLE.depth]} />

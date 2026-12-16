@@ -4,7 +4,8 @@ import { Color, ExtrudeGeometry, InstancedMesh, Matrix4, Shape, Path, type Textu
 import { PALETTE } from "../palette";
 import { useDisposable } from "../hooks/useDisposable";
 import { DESK, ROOM, RUG, SHELF, SLATS, WALL_Z, WINDOW } from "./layout";
-import { floorTexture, plasterTexture, rugTexture } from "./textures";
+import { Contacts } from "./Contacts";
+import { grain, floorTexture, plasterTexture, rugTexture } from "./textures";
 import { Rod } from "./props/parts";
 
 const WALL_T = 0.1;
@@ -80,6 +81,7 @@ function WindowFrame() {
 /** Vertical light-oak slats on a dark felt backing (Japandi acoustic panel). One instanced draw call. */
 function SlatPanel() {
   const ref = useRef<InstancedMesh>(null);
+  const wood = useDisposable(() => grain(true), []);
   const count = Math.floor((SLATS.x1 - SLATS.x0) / SLATS.pitch);
   const h = SLATS.y1 - SLATS.y0;
 
@@ -107,7 +109,7 @@ function SlatPanel() {
       </mesh>
       <instancedMesh ref={ref} args={[undefined, undefined, count]}>
         <boxGeometry args={[SLATS.width, h, SLATS.depth]} />
-        <meshStandardMaterial roughness={0.8} />
+        <meshStandardMaterial roughness={0.8} map={wood} />
       </instancedMesh>
     </group>
   );
@@ -116,6 +118,7 @@ function SlatPanel() {
 /** Mid-century walnut desk: thin top, tapered splayed legs with brass caps, a reddish-orange drawer front. */
 function Desk() {
   const { topY, width, depth, centerZ } = DESK;
+  const wood = useDisposable(grain, []);
   const underY = topY - 0.045;
   const legs = useMemo(() => {
     const ix = width / 2 - 0.16;
@@ -132,7 +135,7 @@ function Desk() {
   return (
     <group position={[DESK.centerX, 0, 0]}>
       <RoundedBox args={[width, 0.045, depth]} radius={0.016} smoothness={3} position={[0, topY - 0.0225, centerZ]}>
-        <Mat color={PALETTE.walnut} roughness={0.6} />
+        <meshStandardMaterial map={wood} bumpMap={wood} bumpScale={0.001} color="#77543f" roughness={0.47} />
       </RoundedBox>
       {/* thin apron rails */}
       <mesh position={[0, underY - 0.03, centerZ + depth / 2 - 0.09]}>
@@ -170,10 +173,11 @@ function Desk() {
 
 /** Floating wood shelf (no visible brackets). */
 function Shelf() {
+  const wood = useDisposable(grain, []);
   const [x, y, z] = SHELF.center;
   return (
     <RoundedBox args={[SHELF.width, 0.045, SHELF.depth]} radius={0.01} smoothness={2} position={[x, y, z]}>
-      <Mat color={PALETTE.oakLight} roughness={0.75} />
+      <Mat color={PALETTE.oakLight} map={wood} roughness={0.62} />
     </RoundedBox>
   );
 }
@@ -216,6 +220,7 @@ export function Room() {
       </mesh>
       <Desk />
       <Shelf />
+      <Contacts />
     </group>
   );
 }

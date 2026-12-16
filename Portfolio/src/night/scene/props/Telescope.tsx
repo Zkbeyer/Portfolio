@@ -76,12 +76,23 @@ export function Telescope({ active = false, focused = false }: { active?: boolea
           <cylinderGeometry args={[0.041, 0.039, 0.05, 24, 1, true]} />
           <Matte color={DARK} roughness={0.5} />
         </mesh>
-        {[0.27, -0.12].map((rz) => (
+        {[0.27, 0.247, -0.12, -0.099].map((rz) => (
           <mesh key={rz} position={[0, 0, rz]} rotation={[Math.PI / 2, 0, 0]}>
             <cylinderGeometry args={[0.038, 0.038, 0.012, 24]} />
             <Matte color={BRASS} roughness={0.3} metalness={0.7} />
           </mesh>
         ))}
+        {/* Split mounting collars and knurled focuser */}
+        {[-0.045, 0.085].map((z) => (
+          <mesh key={z} position={[0, 0, z]} rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.037, 0.037, 0.018, 32]} />
+            <Matte color="#284044" roughness={0.35} metalness={0.46} />
+          </mesh>
+        ))}
+        <mesh position={[-0.028, 0, -0.17]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.015, 0.015, 0.03, 16]} />
+          <Matte color={BRASS} roughness={0.32} metalness={0.72} />
+        </mesh>
         {/* objective lens */}
         <mesh position={[0, 0, 0.29]}>
           <circleGeometry args={[0.034, 24]} />

@@ -196,56 +196,38 @@ export function detailScreen(cursor: number) {
   }, cursor);
 }
 
-// ── landscape (Pi focus): the homelab terminal ──────────────────────────────
-/** Workloads on the cluster, from the homelab description in `content/site.ts`. No fake numbers. */
-export const HOMELAB_PODS = [
-  { name: "self-heal", note: "Go · checks, backups, recovery" },
-  { name: "prometheus", note: "metrics + alerting" },
-  { name: "grafana", note: "dashboards" },
-  { name: "tailscale", note: "private access" },
-  { name: "minecraft", note: "server for friends" },
+/** An architectural trace, intentionally independent of live infrastructure. */
+export const ROUTE = [
+  ["01", "Browser", "HTTPS"],
+  ["02", "Cloudflare", "Tunnel"],
+  ["03", "Caddy", "Routing"],
+  ["04", "Go API", "SQLite"],
 ] as const;
 
-/** `lines` = how many pod rows have "printed" (the Pi LED pulses with each one). */
 export function homelabScreen(lines: number) {
   const { w, h } = PLAYLIST_SIZE;
   return makeScreen(w, h, (ctx, shown: number) => {
-    ctx.fillStyle = "#101311";
+    ctx.fillStyle = "#101c20";
     ctx.fillRect(0, 0, w, h);
-    const M = 46;
-    let y = 72;
-    ctx.font = `400 34px ${MONO}`;
-    ctx.fillStyle = PALETTE.led;
-    ctx.fillText("$", M, y);
+    ctx.font = `500 60px ${SANS}`;
     ctx.fillStyle = INK;
-    ctx.fillText("kubectl get pods", M + 40, y);
-    y += 58;
-    ctx.fillStyle = MUTED;
-    ctx.font = `400 24px ${MONO}`;
-    ctx.fillText("NAME", M, y);
-    ctx.fillText("STATUS", M + 280, y);
-    ctx.fillText("WHAT IT DOES", M + 470, y);
-    y += 60;
-    HOMELAB_PODS.slice(0, shown).forEach((p) => {
-      ctx.font = `400 32px ${MONO}`;
+    ctx.fillText("Trendlines", 58, 95);
+    ctx.fillStyle = PALETTE.led;
+    ctx.font = `400 34px ${MONO}`;
+    ctx.fillText("SCORE REQUEST", 695, 90);
+    ROUTE.slice(0, shown).forEach(([number, name, note], i) => {
+      const y = 210 + 94 * i;
+      ctx.fillStyle = PALETTE.led;
+      ctx.font = `400 42px ${MONO}`;
+      ctx.fillText(number, 58, y);
       ctx.fillStyle = INK;
-      ctx.fillText(p.name, M, y);
-      ctx.fillStyle = PALETTE.led;
-      ctx.fillText("Running", M + 280, y);
-      ctx.fillStyle = "#C9C1B4";
-      ctx.font = `400 28px ${SANS}`;
-      ctx.fillText(fit(ctx, p.note, w - M - (M + 470)), M + 470, y);
-      y += 64;
+      ctx.font = `500 56px ${SANS}`;
+      ctx.fillText(name, 185, y);
+      ctx.fillStyle = "#bdccc9";
+      ctx.fillText(note, 680, y);
     });
-    if (shown >= HOMELAB_PODS.length) {
-      y += 14;
-      ctx.font = `400 24px ${MONO}`;
-      ctx.fillStyle = MUTED;
-      ctx.fillText("# k3s on a Raspberry Pi 5 · TLS + Tailscale + key-only SSH", M, y);
-      y += 60;
-      ctx.font = `400 32px ${MONO}`;
-      ctx.fillStyle = PALETTE.led;
-      ctx.fillText("$ █", M, y);
-    }
+    ctx.fillStyle = LAMP;
+    ctx.font = `400 34px ${MONO}`;
+    ctx.fillText("ILLUSTRATION   /   DOCKER COMPOSE", 58, 608);
   }, lines);
 }

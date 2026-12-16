@@ -15,8 +15,8 @@ const LYING = -Math.PI / 2 + 0.02; // flat on the sill (barely lifted so it neve
 const PROPPED = -0.24; // leaning back against the glass
 
 /**
- * The model plane's "look closer" content: a boarding pass that lies flat on the sill and stands up,
- * hinged at its bottom edge, when the plane is focused (Mizzou → Garmin 2027 + the internship line).
+ * The model plane's "look closer" content: a survey ticket that lies flat on the sill and stands up,
+ * hinged at its bottom edge, when the plane is focused.
  * Lifts a little on hover so it hints that there's something to read.
  */
 export function BoardingPass({ open, hover }: { open: boolean; hover: boolean }) {

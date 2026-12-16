@@ -46,7 +46,7 @@ export const ANCHORS = {
   notebook: [0.2, DESK.topY, -0.98] as Vec3,
   /** The turntable on the record console (the "lofi" audio toggle; id kept as "cassette"). */
   cassette: [1.42, CONSOLE_TOP, -1.36] as Vec3,
-  /** Little vintage model plane on the window sill (the "work" hotspot; the real plane outside is an easter egg). */
+  /** Little vintage model plane on the window sill (the airfield hotspot; the real plane outside is an easter egg). */
   modelPlane: [1.62, WINDOW.y0, WALL_Z + 0.07] as Vec3,
   /** Floor-standing telescope by the window. */
   telescope: [2.45, 0, -0.95] as Vec3, // nudged in so it stays in frame with mouse parallax
@@ -61,7 +61,7 @@ export const RUG = { center: [0.0, 0.004, -0.45] as Vec3, size: [3.0, 2.0] as [n
 export const OUTSIDE = {
   /** Sky backdrop plane: wide enough to survive parallax and the close "plane" shot. */
   sky: { center: [3, 2.75, -8] as Vec3, size: [12, 9] as [number, number] },
-  moon: { position: [3.3, 3.55] as [number, number], radius: 0.19 },
+  moon: { position: [3.86, 3.46] as [number, number], radius: 0.19 },
   /** Ground line the skyline buildings start from (hidden below the sill). */
   ground: -1,
   plane: { z: -7, x0: -1.5, x1: 8.5, y0: 3.45, y1: 3.7 },

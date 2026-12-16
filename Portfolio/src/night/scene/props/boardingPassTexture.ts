@@ -1,6 +1,6 @@
 import { CanvasTexture, SRGBColorSpace } from "three";
 import { PALETTE } from "../../palette";
-import { experience, person } from "../../../content/site";
+
 
 export const PASS_W = 1024;
 export const PASS_H = 440;
@@ -9,11 +9,7 @@ const MUTED = "#6F655A";
 const DISPLAY = '"Fraunces Variable", Georgia, serif';
 const MONO = '"DM Mono", ui-monospace, Menlo, monospace';
 
-/**
- * The boarding pass on the window sill (the model plane's "look closer" step): Mizzou → Garmin 2027,
- * plus the internship line. Facts from `content/site.ts`. Drawn once with fallback fonts, then again
- * when the web fonts are ready.
- */
+/** Field notes for the three airport datasets, styled as a ticket. */
 export function boardingPassTexture() {
   const c = document.createElement("canvas");
   c.width = PASS_W;
@@ -55,56 +51,42 @@ function draw(c: HTMLCanvasElement) {
   ctx.fillStyle = "#FFF6EA";
   ctx.font = `400 26px ${MONO}`;
   ctx.textBaseline = "middle";
-  ctx.fillText("BOARDING PASS", 40, 33);
+  ctx.fillText("FIELD SURVEY", 40, 33);
   ctx.textAlign = "right";
-  ctx.fillText(`EXPECTED START · ${person.next.expectedStart.toUpperCase()}`, W - 36, 33);
+  ctx.fillText("MIZZOU · SENIOR CAPSTONE", W - 36, 33);
   ctx.textAlign = "left";
 
   // route
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = INK;
   ctx.font = `600 84px ${DISPLAY}`;
-  const from = "Mizzou";
+  const from = "KSTL";
   ctx.fillText(from, 40, 178);
   const fw = ctx.measureText(from).width;
   drawPlane(ctx, 40 + fw + 50, 150, 30);
-  ctx.fillText(person.next.org, 40 + fw + 100, 178);
+  ctx.fillText("KSUS", 40 + fw + 100, 178);
 
-  // role
+  // survey
   ctx.fillStyle = MUTED;
   ctx.font = `400 22px ${MONO}`;
-  ctx.fillText("ROLE", 40, 236);
+  ctx.fillText("ST. LOUIS  /  15 NM PER AIRFIELD", 40, 236);
   ctx.fillStyle = INK;
   ctx.font = `600 34px ${DISPLAY}`;
-  ctx.fillText(person.next.role, 40, 278);
+  ctx.fillText("Airfield GIS Pipeline", 40, 278);
 
-  // previously (the internship)
-  const intern = experience.find((e) => e.id === "garmin");
-  if (intern) {
-    ctx.fillStyle = "rgba(42,38,34,0.25)";
-    ctx.fillRect(40, 314, STUB - 80, 2);
-    ctx.fillStyle = MUTED;
-    ctx.font = `400 22px ${MONO}`;
-    ctx.fillText("PREVIOUSLY", 40, 352);
-    ctx.fillStyle = INK;
-    ctx.font = `400 24px ${MONO}`;
-    const team = intern.team?.match(/\(([^)]+)\)/)?.[1] ?? "";
-    ctx.fillText(`${intern.org.split(" ")[0]} ${team} intern · ${intern.period}`.toUpperCase(), 40, 392);
-    if (/return offer/i.test(intern.summary)) {
-      ctx.fillStyle = PALETTE.accentDeep;
-      ctx.fillText("RETURN OFFER ✓", 40, 424);
-    }
-  }
+  ctx.fillStyle = MUTED;
+  ctx.font = `400 30px ${MONO}`;
+  ctx.fillText("Lambert · Spirit · Creve Coeur", 40, 360);
 
-  // stub: year + barcode
+  // stub: third airport + barcode
   const sx = STUB + (W - STUB) / 2;
   ctx.textAlign = "center";
   ctx.fillStyle = MUTED;
   ctx.font = `400 22px ${MONO}`;
-  ctx.fillText("FULL TIME", sx, 118);
+  ctx.fillText("FIELD 03", sx, 118);
   ctx.fillStyle = PALETTE.accentDeep;
   ctx.font = `600 76px ${DISPLAY}`;
-  ctx.fillText(person.next.when, sx, 200);
+  ctx.fillText("1H0", sx, 200);
   ctx.textAlign = "left";
   let seed = 2027;
   let x = STUB + 34;

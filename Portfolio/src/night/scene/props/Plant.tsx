@@ -1,3 +1,4 @@
+import { Leaves } from "./Leaves";
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { CatmullRomCurve3, Group, Vector3 } from "three";
@@ -77,12 +78,7 @@ export function Plant() {
         <circleGeometry args={[0.05, 20]} />
         <Matte color="#2A1E1A" />
       </mesh>
-      {crown.map((l, i) => (
-        <mesh key={i} position={l.p} rotation={l.rot} scale={[l.s, l.s * 0.18, l.s * 0.7]}>
-          <sphereGeometry args={[1, 10, 6]} />
-          <Matte color={l.color} roughness={0.7} />
-        </mesh>
-      ))}
+      <Leaves leaves={crown} />
       {/* vines pivot from the pot rim so the sway reads as weight, not wobble */}
       <group position={[potX, y + potH, z]}>
         <group ref={sway}>
@@ -93,12 +89,7 @@ export function Plant() {
                   <tubeGeometry args={[v.curve, 24, 0.0025, 5, false]} />
                   <Matte color="#4D7A5C" />
                 </mesh>
-                {v.leaves.map((l, j) => (
-                  <mesh key={j} position={l.p} rotation={l.rot} scale={[l.s, l.s * 0.18, l.s * 0.7]}>
-                    <sphereGeometry args={[1, 10, 6]} />
-                    <Matte color={l.color} roughness={0.7} />
-                  </mesh>
-                ))}
+                <Leaves leaves={v.leaves} />
               </group>
             ))}
           </group>

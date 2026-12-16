@@ -71,7 +71,7 @@ export function Hotspot({
   /** Label position in world space. */
   labelAt: Vec3;
   labelText?: string;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   const active = useHotspotActive(id);
   const group = useRef<Group>(null);
