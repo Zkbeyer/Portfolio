@@ -2,7 +2,7 @@ import { useId } from "react";
 import { experience, person, type Experience } from "../../content/site";
 
 /**
- * Track 01 — work, as boarding passes (the model plane's panel). "Next stop" first, then each role
+ * Work presented as boarding passes. "Next stop" first, then each role
  * with every highlight from the resume. Route stubs use the real locations; the barcode is decoration.
  */
 export function WorkSection() {
@@ -33,8 +33,8 @@ function NextStop() {
         <dl className="ns-pass__fields">
           <Field label="Passenger" value={person.name} />
           <Field label="Role" value={person.next.role} />
-          <Field label="Graduates" value={person.education.graduation} />
-          <Field label="Starts" value={person.next.when} />
+          <Field label="Expected degree" value={person.education.graduation} />
+          <Field label="Expected start" value={person.next.expectedStart} />
         </dl>
       </div>
       <Stub code={person.next.when} label="Full time" />
@@ -60,9 +60,8 @@ function Pass({ job }: { job: Experience }) {
           {job.team && <span> · {job.team}</span>}
         </p>
         <dl className="ns-pass__fields">
-          <Field label="From" value={person.location} />
-          <Field label="To" value={job.location} />
-          <Field label="When" value={job.period} />
+          <Field label="Location" value={job.location} />
+          <Field label="Focus" value="Test automation" />
         </dl>
         <p className="ns-pass__summary">{job.summary}</p>
         <ul className="ns-pass__list">

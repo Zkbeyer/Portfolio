@@ -1,6 +1,4 @@
-// Single source of truth for site copy. Facts come from the Oct 2026 resume, plus Trendlines (launched Nov 2026).
-// Shared by every redesign branch so content never drifts between themes.
-
+// Editorial sources and dates are recorded in docs/professional-verification.md.
 const BASE = import.meta.env.BASE_URL; // always ends with "/"
 export const asset = (path: string) => `${BASE}${path.replace(/^\//, "")}`;
 
@@ -18,7 +16,7 @@ export type Experience = {
 };
 
 export type ProjectStatus =
-  "running" | "live" | "active" | "in-progress" | "in-development" | "demo";
+  "running" | "live" | "active" | "delivered" | "demo";
 
 export type Project = {
   id: string;
@@ -49,6 +47,7 @@ export const person = {
     org: "Garmin",
     role: "Software Engineer, Aviation Databases",
     when: "2027",
+    expectedStart: "February 1, 2027",
   },
   email: "zkbeyer@icloud.com",
   links: {
@@ -133,26 +132,12 @@ export const experience: Experience[] = [
     location: "Olathe, KS",
     period: "May – Aug 2026",
     summary:
-      "Owned projects end to end on an established team and earned a full-time return offer.",
+      "I built tools for the engineers who test Garmin hardware, from SQL reports to instrument drivers. Garmin offered me a full-time role.",
     highlights: [
-      "Traced the main bottleneck on a high-traffic test-report platform and restructured its SQL: large reports went from 33s to 1.6s (~95%), and a targeted step-name lookup cut query volume 80%+.",
-      "Built a fault-tolerant PC provisioning tool: install steps live as data in SQL Server, a PyQt5 client runs them with per-step retry/skip and checkpointed reboot-and-resume.",
+      "Reworked SQL behind a large test report, cutting load time from 33 seconds to 1.6. A targeted lookup reduced query volume by over 80%.",
+      "Built a PyQt5 installer that reads setup steps from SQL Server, retries failed steps and resumes after reboots.",
       "Wrote two instrument drivers in C over NI-VISA/NI-MAX, plus a GUI for each, so automated tests drive the hardware directly.",
       "Shipped a batch comparison view used daily, replacing a manual serial-by-serial lookup.",
-    ],
-  },
-  {
-    id: "dataannotation",
-    org: "DataAnnotation",
-    role: "Software Engineering Contractor",
-    team: "AI Coding Evaluation",
-    location: "Remote",
-    period: "2026 – present",
-    summary:
-      "Evaluate code from frontier LLM coding agents and design tasks that expose where they break.",
-    highlights: [
-      "Review AI-generated code for correctness, edge cases, security and maintainability, documenting the failure mode behind each rejection.",
-      "Design adversarial coding and Docker tasks against real open-source codebases such as pandas.",
     ],
   },
 ];
@@ -163,28 +148,31 @@ export const projects: Project[] = [
     name: "Trendlines",
     tagline: "A daily game about real data",
     description:
-      "Draw how a real statistic changed, see the true line trace over yours, then answer one question about why it moved. The static Svelte app is served from my Raspberry Pi through Cloudflare, with a Go and SQLite score service for live rankings. Each night a Python pipeline on the Pi harvests public data (Our World in Data, FRED, Wikipedia) and uses the Claude API to judge the lines, write and fact-check each question, and pick the day's five, under a $5 a month cap.",
-    stack: ["Svelte", "TypeScript", "Go", "SQLite", "Python", "Claude API", "Cloudflare"],
+      "Sketch how a statistic changed and compare your line with the real data. I built the daily puzzle pipeline in Python, the game in Svelte and a Go service that stores scores in SQLite.",
+    stack: ["Svelte", "TypeScript", "Go", "SQLite", "Python", "Cloudflare"],
     status: "live",
     image: asset("projects/trendlines/1.webp"),
     links: [{ label: "play", href: "https://playtrendlines.com" }],
   },
   {
+    id: "boeing-capstone",
+    name: "Airfield GIS Pipeline",
+    tagline: "Three St. Louis airfields for flight simulation",
+    description:
+      "Our five-person Mizzou team reconstructed airfields from aviation surveys, imagery and lidar for a Boeing-sponsored capstone.",
+    stack: ["Python", "PyQGIS", "GeoPackage", "PDAL", "Blender"],
+    status: "delivered",
+    links: [{ label: "source", href: "https://github.com/Zkbeyer/airfield-gis-pipeline" }],
+  },
+  {
     id: "homelab",
     name: "Homelab",
-    tagline: "A self-healing k3s cluster on a Raspberry Pi 5",
+    tagline: "How I host Trendlines on a Raspberry Pi",
     description:
-      "Migrated from Docker Compose to declarative Kubernetes (k3s). A custom Go service handles health checks, backups and automated recovery with no operator in the loop. Prometheus and Grafana handle monitoring and alerting; access is hardened with automated TLS, Tailscale and key-only SSH. It also hosts a Minecraft server for friends.",
-    stack: [
-      "Kubernetes (k3s)",
-      "Go",
-      "Docker",
-      "Prometheus",
-      "Grafana",
-      "Linux",
-    ],
+      "The puzzle is the same for everyone. Scores change with every player. I serve the game and puzzle files as static content and send score submissions to a small Go service.",
+    stack: ["Docker Compose", "Cloudflare Tunnel", "Caddy", "Go", "SQLite"],
     status: "running",
-    links: [{ label: "ailuruslab.dev", href: "https://ailuruslab.dev" }],
+    links: [{ label: "Play Trendlines", href: "https://playtrendlines.com" }],
   },
   {
     id: "faultinjector",
@@ -206,46 +194,22 @@ export const projects: Project[] = [
     description:
       "Python ETL scrapers merge the course catalog and RateMyProfessors into one schema, refreshed on scheduled GitHub Actions, behind a static Next.js frontend.",
     stack: ["Next.js", "React", "Python", "GitHub Actions"],
-    status: "live",
-    metric: "100+ students",
+    status: "active",
     image: asset("projects/mu-planner/1.webp"),
     links: [
-      { label: "live", href: "https://mu.ailuruslab.dev" },
       { label: "source", href: "https://github.com/Zkbeyer/mu-planner" },
     ],
   },
   {
-    id: "boeing-capstone",
-    name: "Boeing Flight Simulator",
-    tagline: "Senior capstone, 5-person team",
-    description:
-      "Own the geospatial data pipeline (QGIS → BlenderGIS → Blender) for simulator-ready airport models, holding positional tolerance within a few feet against a formal client requirements document.",
-    stack: ["QGIS", "BlenderGIS", "Blender"],
-    status: "in-progress",
-    links: [],
-  },
-  {
-    id: "shiftforge",
-    name: "ShiftForge",
-    tagline: "Shift scheduling for small teams",
-    description:
-      "Employees, availability and role-based shift templates on a drag-and-drop weekly calendar with auto-generation and CSV import/export.",
-    stack: ["Next.js", "TypeScript", "Supabase", "Stripe"],
-    status: "in-development",
-    image: asset("projects/shiftforge/1.webp"),
-    links: [{ label: "source", href: "https://github.com/Zkbeyer/shiftforge" }],
-  },
-  {
     id: "spotify-rewind",
     name: "Spotify Rewind",
-    tagline: "Wrapped, on demand",
+    tagline: "Spotify listening history, on demand",
     description:
-      "Turns your Spotify listening history into a year-in-review report with AI-written insights. Spotify only allows allowlisted accounts to sign in to apps in development mode, so the demo is the way in.",
+      "Connect Spotify through OAuth to explore top tracks, artists and genres alongside an AI-generated listening summary.",
     stack: ["React", "Node.js", "Express", "Spotify API"],
     status: "demo",
     image: asset("projects/spotify/1.webp"),
     links: [
-      { label: "live", href: "https://your-rewind.vercel.app" },
       { label: "source", href: "https://github.com/Zkbeyer/Rewind" },
     ],
   },
@@ -264,16 +228,16 @@ export const skills = {
   ],
   Infrastructure: [
     "Docker",
-    "Kubernetes (k3s)",
+    "Docker Compose",
     "Linux",
-    "Prometheus",
-    "Grafana",
+    "Caddy",
+    "Cloudflare Tunnel",
     "GitHub Actions",
   ],
   Data: [
     "PostgreSQL",
     "SQL Server",
-    "MongoDB",
+    "SQLite",
     "schema design",
     "query optimization",
     "ETL",

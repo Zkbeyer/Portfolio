@@ -57,7 +57,7 @@ function draw(c: HTMLCanvasElement) {
   ctx.textBaseline = "middle";
   ctx.fillText("BOARDING PASS", 40, 33);
   ctx.textAlign = "right";
-  ctx.fillText(`NEXT STOP · ${person.next.when}`, W - 36, 33);
+  ctx.fillText(`EXPECTED START · ${person.next.expectedStart.toUpperCase()}`, W - 36, 33);
   ctx.textAlign = "left";
 
   // route

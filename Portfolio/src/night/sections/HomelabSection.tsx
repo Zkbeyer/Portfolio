@@ -1,59 +1,61 @@
-import { useId } from "react";
+import { useState } from "react";
 import { projects } from "../../content/site";
-import { Tags } from "./Tags";
+import "./professional.css";
 
 const lab = projects.find((p) => p.id === "homelab")!;
 
-/** What runs on the cluster — every box is from the homelab description in `content/site.ts`. */
-const WORKLOADS = [
-  { name: "Self-heal service", detail: "Go · health checks, backups, automated recovery" },
-  { name: "Prometheus + Grafana", detail: "Monitoring and alerting" },
-  { name: "Access", detail: "Automated TLS, Tailscale, key-only SSH" },
-  { name: "Minecraft", detail: "A server for friends" },
-] as const;
+const routes = [
+  {
+    label: "Load a puzzle",
+    endpoint: "Puzzle file",
+    note: "Static JSON",
+    detail: "Caddy serves the Svelte app and a prebuilt puzzle. Cloudflare can cache the puzzle, so repeat visits can skip the trip to the Pi.",
+  },
+  {
+    label: "Submit a score",
+    endpoint: "Go API",
+    note: "SQLite",
+    detail: "Caddy forwards the submission to Go. The service writes scores to a SQLite database on a persistent volume, so replacing the container keeps the scores.",
+  },
+];
 
-/**
- * Track 03 — homelab: what it is, a small architecture diagram (Pi 5 → k3s → workloads), stack and link.
- * Static — no live status endpoint (Zack, 2026-10-12).
- */
 export function HomelabSection() {
-  const caption = useId();
+  const [route, selectRoute] = useState(0);
+  const { endpoint, note, detail } = routes[route];
   return (
-    <div className="ns-lab">
+    <div className="lab-flow">
       <div className="ns-prose">
-        <p className="ns-lede">{lab.tagline}.</p>
+        <p className="ns-lede">{lab.tagline}</p>
         <p>{lab.description}</p>
       </div>
-      <figure className="ns-arch" aria-labelledby={caption}>
-        <div className="ns-arch__node ns-arch__node--host">
-          <span className="ns-meta">Hardware</span>
-          <strong>Raspberry Pi 5</strong>
-        </div>
-        <div className="ns-arch__node ns-arch__node--k3s">
-          <span className="ns-meta">Orchestration</span>
-          <strong>k3s (Kubernetes)</strong>
-          <span>Declarative, migrated from Docker Compose</span>
-        </div>
-        <ul className="ns-arch__workloads">
-          {WORKLOADS.map((w) => (
-            <li key={w.name} className="ns-arch__node">
-              <strong>{w.name}</strong>
-              <span>{w.detail}</span>
-            </li>
+      <figure>
+        <figcaption>Request paths · Docker Compose on Raspberry Pi</figcaption>
+        <div className="lab-flow__controls" role="group" aria-label="Choose a request">
+          {routes.map(({ label }, i) => (
+            <button key={label} type="button" aria-pressed={route === i} onClick={() => selectRoute(i)}>
+              {label}
+            </button>
           ))}
-        </ul>
-        <figcaption id={caption} className="sr-only">
-          Architecture: a Raspberry Pi 5 runs k3s, which runs a Go self-heal service, Prometheus and Grafana, secured access, and a
-          Minecraft server.
-        </figcaption>
+        </div>
+        <ol aria-label="Request to origin on a cache miss">
+          <li>Browser<small>HTTPS</small></li>
+          <li>Cloudflare<small>Tunnel</small></li>
+          <li>Caddy<small>Routing</small></li>
+          <li key={endpoint}>{endpoint}<small>{note}</small></li>
+        </ol>
+        <p aria-live="polite">{detail}</p>
       </figure>
-      <Tags items={lab.stack} />
+      <div className="ns-prose">
+        <h3>Why split the two?</h3>
+        <p>
+          Players can still draw a prediction and reveal the answer from a downloaded puzzle
+          even if the score service is unavailable. The leaderboard needs the API. The chart doesn’t.
+        </p>
+      </div>
       <p className="ns-links">
-        {lab.links.map((l) => (
-          <a key={l.href} href={l.href} target="_blank" rel="noopener">
-            {l.label} <span aria-hidden="true">↗</span>
-          </a>
-        ))}
+        <a href={lab.links[0].href} target="_blank" rel="noopener">
+          {lab.links[0].label} <span aria-hidden="true">↗</span>
+        </a>
       </p>
     </div>
   );
