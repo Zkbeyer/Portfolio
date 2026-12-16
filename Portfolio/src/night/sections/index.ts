@@ -10,8 +10,8 @@ import { AboutSection } from "./AboutSection";
  * (`ui/DetailPanel`) and as a plain section below the hero (`ui/Tracks`) — content lives once.
  */
 export const TRACKS: Record<PanelId, { kicker: string; title: string; Body: ComponentType }> = {
-  work: { kicker: "Track 01 · Work", title: "The day job", Body: WorkSection },
-  projects: { kicker: "Track 02 · Projects", title: "Projects", Body: ProjectsSection },
-  homelab: { kicker: "Track 03 · Homelab", title: "The homelab", Body: HomelabSection },
-  about: { kicker: "Track 04 · About", title: "About me", Body: AboutSection },
+  work: { kicker: "02 / Career", title: "Experience", Body: WorkSection },
+  projects: { kicker: "01 / Projects", title: "Selected work", Body: ProjectsSection },
+  homelab: { kicker: "03 / Infrastructure", title: "Inside the homelab", Body: HomelabSection },
+  about: { kicker: "04 / Profile", title: "About me", Body: AboutSection },
 };

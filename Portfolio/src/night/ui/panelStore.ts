@@ -7,7 +7,7 @@ import { useSyncExternalStore } from "react";
  */
 export type PanelId = "work" | "projects" | "homelab" | "about";
 
-export const PANEL_IDS: readonly PanelId[] = ["work", "projects", "homelab", "about"];
+export const PANEL_IDS: readonly PanelId[] = ["projects", "work", "homelab", "about"];
 
 export const isPanelId = (s: string): s is PanelId => (PANEL_IDS as readonly string[]).includes(s);
 

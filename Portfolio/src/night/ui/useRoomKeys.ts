@@ -11,7 +11,7 @@ import { moveProjectCursor } from "./projectCursor";
 export function useRoomKeys() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (getPanel() || getFocus() !== "monitor" || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.defaultPrevented || window.scrollY > window.innerHeight * 0.5 || getPanel() || getFocus() !== "monitor" || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
         moveProjectCursor(e.key === "ArrowDown" ? 1 : -1);

@@ -56,8 +56,8 @@ export const HOTSPOTS: Record<HotspotId, HotspotInfo> = {
   pi: {
     id: "pi",
     label: "homelab",
-    hint: "The little red box on the shelf runs my homelab.",
-    focusHint: "Click the Pi again to open the homelab.",
+    hint: "See how a Trendlines score reaches the Raspberry Pi.",
+    focusHint: "Follow a request through Docker Compose.",
     focusLabel: "open homelab ↗",
     panel: "homelab",
     openLabel: "Open homelab",
@@ -75,7 +75,7 @@ export const HOTSPOTS: Record<HotspotId, HotspotInfo> = {
     id: "telescope",
     label: "about",
     hint: "The telescope: a little about me.",
-    focusHint: "Click the telescope again to read more about me.",
+    focusHint: "Education, interests and contact details.",
     focusLabel: "open about ↗",
     panel: "about",
     openLabel: "Open about",
@@ -84,7 +84,7 @@ export const HOTSPOTS: Record<HotspotId, HotspotInfo> = {
     id: "notebook",
     label: "resume",
     hint: "My resume is open in the notebook.",
-    focusHint: "Click the page to open the PDF.",
+    focusHint: "Open the full résumé in a new tab.",
     focusLabel: "open the pdf ↗",
     openLabel: "Open the PDF",
   },
@@ -120,15 +120,16 @@ export function openFocused(id: HotspotId) {
     window.open(person.links.resume, "_blank", "noopener");
     return;
   }
-  if (id === "trend") setProjectCursor(0);
-  if (id === "plane") setProjectCursor(1);
+  const project = id === "trend" ? "trendlines" : id === "plane" ? "boeing-capstone" : null;
+  if (project) setProjectCursor(projects.findIndex((p) => p.id === project));
   const panel = HOTSPOTS[id].panel;
   if (panel) openPanel(panel);
 }
 
 /** The object that leads to a panel (nav links and #hash deep links focus it behind the panel). */
-export function hotspotForPanel(panel: PanelId): HotspotId {
-  return { projects: "monitor", work: "plane", about: "telescope", homelab: "pi" }[panel] as HotspotId;
+export function hotspotForPanel(panel: PanelId): HotspotId | null {
+  const targets: Record<PanelId, HotspotId | null> = { projects: "monitor", work: null, about: "telescope", homelab: "pi" };
+  return targets[panel];
 }
 
 /** Jump straight to a panel (nav link, deep link): focus its object in the room, then open the panel. */

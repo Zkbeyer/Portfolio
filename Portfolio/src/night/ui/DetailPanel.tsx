@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { closePanel, usePanel, type PanelId } from "./panelStore";
 import { TRACKS } from "../sections";
 
-const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE = 'a[href], summary, input:not([disabled]), button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
  * The zoomed-in page behind an object's second click: a full-screen dialog over the room.
@@ -34,7 +34,7 @@ function PanelDialog({ id }: { id: PanelId }) {
         return;
       }
       if (e.key !== "Tab" || !dialog.current) return;
-      const items = [...dialog.current.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.offsetParent !== null);
+      const items = [...dialog.current.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.tabIndex >= 0 && el.getClientRects().length > 0);
       if (!items.length) return;
       const first = items[0];
       const last = items[items.length - 1];
@@ -52,7 +52,12 @@ function PanelDialog({ id }: { id: PanelId }) {
     return () => {
       window.removeEventListener("keydown", onKey, true);
       document.documentElement.classList.remove("night-panel-open");
-      if (opener && opener !== document.body && opener.isConnected) opener.focus({ preventScroll: true });
+      requestAnimationFrame(() => {
+        if (document.querySelector(".night-panel")) return;
+        const restore = opener && opener !== document.body && opener.isConnected
+          ? opener : document.querySelector<HTMLElement>(".night-subs__open, .night-subs__explore");
+        if (restore?.getClientRects().length) restore.focus({ preventScroll: true });
+      });
     };
   }, []);
 

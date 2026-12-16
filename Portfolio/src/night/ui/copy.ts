@@ -1,8 +1,8 @@
 import { person } from "../../content/site";
 
 export const INTRO_LINES = [
-  "I build the software behind data games and test systems.",
-  "Choose an object to look closer.",
+  "I build data tools, games and the systems that run them.",
+  "Choose an object or explore a project.",
 ] as const;
 
 export const STILL_INTRO_LINES = [INTRO_LINES[0], "Explore the projects below."] as const;

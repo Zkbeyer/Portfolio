@@ -5,7 +5,7 @@ import { PANEL_IDS } from "./panelStore";
 
 // Same destinations as the objects in the room, in reading order. Each opens its detail panel
 // (the href keeps them real links: deep-linkable, open-in-new-tab, works before JS).
-const SECTION_LINKS = PANEL_IDS.map((id) => ({ id, label: id, href: `#${id}` }));
+const SECTION_LINKS = PANEL_IDS.map((id) => ({ id, label: id === "work" ? "Experience" : id, href: `#${id}` }));
 
 /**
  * The plain-HTML way around the site (the 3D room is aria-hidden): panel links, resume and the
@@ -39,7 +39,7 @@ export function SiteNav() {
         </li>
         <li className="night-nav__section"><a href={`mailto:${person.email}`}>Contact</a></li>
         <li>
-          <button type="button" className="night-nav__sound" aria-pressed={playing} onClick={toggleAudio}>
+          <button type="button" aria-label="Rain and lo-fi music" className="night-nav__sound" aria-pressed={playing} onClick={toggleAudio}>
             <span className="night-nav__eq" aria-hidden="true">
               <i />
               <i />

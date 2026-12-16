@@ -21,13 +21,15 @@ const ITEMS: { id: HotspotId; title: string; what: string }[] = [
  * room (`still`), items go straight to their panel / the PDF.
  */
 export function RoomSheet({ open, onClose, still = false }: { open: boolean; onClose: () => void; still?: boolean }) {
-  const sheet = useRef<HTMLDivElement>(null);
+  const sheet = useRef<HTMLDialogElement>(null);
   const playing = useAudioPlaying();
 
   useEffect(() => {
     if (!open) return;
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    sheet.current?.querySelector("button")?.focus();
+    const el = sheet.current;
+    el?.showModal();
+    el?.querySelector("button")?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.stopImmediatePropagation();
@@ -37,6 +39,7 @@ export function RoomSheet({ open, onClose, still = false }: { open: boolean; onC
     window.addEventListener("keydown", onKey, true);
     return () => {
       window.removeEventListener("keydown", onKey, true);
+      el?.close();
       opener?.focus({ preventScroll: true });
     };
   }, [open, onClose]);
@@ -53,8 +56,8 @@ export function RoomSheet({ open, onClose, still = false }: { open: boolean; onC
   };
 
   return (
-    <div className="night-sheet" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div ref={sheet} className="night-sheet__panel" role="dialog" aria-modal="true" aria-label="Things in the room">
+    <dialog ref={sheet} className="night-sheet" aria-label="Things in the room" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="night-sheet__panel">
         <div className="night-sheet__grip" aria-hidden="true" />
         <p className="night-sheet__title">Look around the room</p>
         <ul>
@@ -69,10 +72,11 @@ export function RoomSheet({ open, onClose, still = false }: { open: boolean; onC
             </li>
           ))}
         </ul>
+        <button type="button" className="night-sheet__career" onClick={() => { onClose(); goToPanel("work"); }}>Experience · Garmin ↗</button>
         <button type="button" className="night-sheet__close" onClick={onClose}>
           Close
         </button>
       </div>
-    </div>
+    </dialog>
   );
 }

@@ -14,7 +14,8 @@ import { RoomSheet } from "./RoomSheet";
  */
 export function Subtitles({ still = false }: { still?: boolean }) {
   const hovered = useHovered();
-  const focus = useFocus();
+  const selected = useFocus();
+  const focus = still ? null : selected;
   const panel = usePanel();
   const playing = useAudioPlaying();
   const id = focus ?? hovered;
@@ -34,7 +35,7 @@ export function Subtitles({ still = false }: { still?: boolean }) {
   const openLabel = focus ? HOTSPOTS[focus].openLabel : undefined;
 
   return (
-    <div className="night-subs">
+    <div className="night-subs" data-view={focus ?? "desk"}>
       {/* key re-mounts the block so each new caption fades in like a new subtitle */}
       <div className={`night-subs__lines${id ? "" : " is-intro"}`} key={id ?? "intro"} aria-hidden="true">
         {lines.map((l) => (
@@ -42,7 +43,13 @@ export function Subtitles({ still = false }: { still?: boolean }) {
         ))}
       </div>
       {!focus && (
-        <button type="button" className="night-subs__back night-subs__explore" onClick={() => setSheet(true)}>
+        <div className="studio-featured" aria-label="Featured projects" role="group">
+          <button type="button" onClick={() => openFocused("trend")}><span>01</span> Trendlines ↗</button>
+          <button type="button" onClick={() => openFocused("plane")}><span>02</span> Airfield GIS ↗</button>
+        </div>
+      )}
+      {!focus && (
+        <button type="button" className="night-subs__back night-subs__explore" aria-haspopup="dialog" aria-expanded={sheet} onClick={() => setSheet(true)}>
           Look around <span aria-hidden="true">↑</span>
         </button>
       )}
@@ -50,7 +57,7 @@ export function Subtitles({ still = false }: { still?: boolean }) {
       {focus && (
         <div className="night-subs__actions">
           <button type="button" className="night-subs__back" onClick={() => focusOn(null)}>
-            ← Back to the desk <kbd>Esc</kbd>
+            ← Desk <kbd>Esc</kbd>
           </button>
           {openLabel && (
             <button type="button" className="night-subs__back night-subs__open" onClick={() => openFocused(focus)}>

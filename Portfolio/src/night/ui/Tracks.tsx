@@ -73,13 +73,13 @@ function Footer() {
   );
 }
 
-/** "Or just scroll ↓" in the hero corner (hidden while an object is focused — the Back/Open buttons own that moment). */
+/** "View portfolio ↓" in the hero corner (hidden while an object is focused — the Back/Open buttons own that moment). */
 export function ScrollCue() {
   const focus = useFocus();
   if (focus) return null;
   return (
     <a className="night-scroll" href="#tracks">
-      Or just scroll <span aria-hidden="true">↓</span>
+      View portfolio <span aria-hidden="true">↓</span>
     </a>
   );
 }
