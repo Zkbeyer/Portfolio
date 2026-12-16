@@ -129,3 +129,22 @@ export function grain(vertical = false) {
   }
   return finish(c);
 }
+
+/** One reusable shade map in place of fifteen subpixel torus meshes. */
+export function washi() {
+  const { c, ctx } = canvas(512, 256);
+  const rand = seeded(132);
+  const tone = ctx.createLinearGradient(0, 0, 0, c.height);
+  tone.addColorStop(0, "#a38068");
+  tone.addColorStop(0.48, "#fff8ed");
+  tone.addColorStop(1, "#b59479");
+  ctx.fillStyle = tone;
+  ctx.fillRect(0, 0, 512, 256);
+  for (let i = 0; i < 3800; i++) {
+    ctx.fillStyle = rand() < 0.5 ? "rgba(95,50,0,.12)" : "rgba(255,241,219,.18)";
+    ctx.fillRect(rand() * 512, rand() * 256, 3 + rand() * 14, 0.75);
+  }
+  ctx.fillStyle = "#986749";
+  for (let y = 0; y <= 256; y += 64) ctx.fillRect(0, y - 2, 512, 4);
+  return finish(c);
+}

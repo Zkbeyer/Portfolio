@@ -65,3 +65,16 @@
   .tl-story .tl-lead { grid-template-columns: 1fr; gap: 24px; }
   .tl-story .tl-pitch h3 { font-size: 17cqw; }
 }
+
+.tl-notebook button {
+  color: var(--ns-cream);
+  background: none;
+  border: 1px solid var(--ns-hairline);
+  font: 500 15px var(--ns-font-body);
+  padding: 10px 14px;
+  margin: 0 6px 6px 0;
+  border-radius: 4px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.tl-notebook button[aria-pressed=true] { color: #111; background: #3fd18f; }

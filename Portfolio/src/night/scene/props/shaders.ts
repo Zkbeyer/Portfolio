@@ -113,17 +113,17 @@ uniform float uOpacity;
 varying vec2 vUv;
 ${HASH_GLSL}
 float ribbon(vec2 uv, float seed) {
-  float sway = (valueNoise(vec2(uv.y * 2.2 - uTime * 0.45, seed)) - 0.5) * 0.5 * uv.y
+  float sway = (valueNoise(vec2(uv.y * 2.2 - uTime * 0.34, seed)) - 0.5) * 0.5 * uv.y
              + sin(uv.y * 7.0 - uTime * 1.3 + seed * 3.0) * 0.05 * uv.y;
   float x = uv.x - 0.5 - sway;
   float width = mix(0.05, 0.16, uv.y);
-  float body = smoothstep(width, 0.0, abs(x));
+  float body = 1.0 - smoothstep(0.0, width, abs(x));
   float breakup = valueNoise(vec2(uv.x * 5.0 + seed, uv.y * 4.0 - uTime * 0.7));
   return body * smoothstep(0.25, 0.75, breakup);
 }
 void main() {
-  float d = ribbon(vUv, 1.0) + 0.7 * ribbon(vUv + vec2(0.06, 0.0), 7.0);
-  float fade = smoothstep(0.0, 0.15, vUv.y) * smoothstep(1.0, 0.45, vUv.y);
+  float d = ribbon(vUv, 1.0) + 0.53 * ribbon(vUv + vec2(0.06, 0.0), 7.0);
+  float fade = smoothstep(0.0, 0.15, vUv.y) * (1.0 - smoothstep(0.45, 1.0, vUv.y));
   float a = clamp(d, 0.0, 1.0) * fade * uOpacity;
   if (a < 0.002) discard;
   gl_FragColor = vec4(uColor, a);

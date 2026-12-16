@@ -1,7 +1,7 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import {
-  Color,
+  Color, Frustum, Matrix4, Mesh,
   HalfFloatType,
   LinearFilter,
   LinearMipmapLinearFilter,
@@ -68,8 +68,15 @@ export function RainGlass({ outside }: { outside: Scene }) {
     target.setSize(w, h);
   }, [target, size.width, size.height, dpr]);
 
+  const pane = useRef<Mesh>(null);
+  const frustum = useMemo(() => new Frustum(), []);
+  const projection = useMemo(() => new Matrix4(), []);
   const drawing = useMemo(() => new Vector2(), []);
   useFrame((state) => {
+    // Never render the exterior or rebuild its mip chain outside the current shot.
+    state.camera.updateMatrixWorld();
+    projection.multiplyMatrices(state.camera.projectionMatrix, state.camera.matrixWorldInverse);
+    if (pane.current && !frustum.setFromProjectionMatrix(projection).intersectsObject(pane.current)) return;
     setUniform(material, "uTime", time.current);
     // gl_FragCoord is in the composer's buffer, which matches the drawing buffer size
     setUniform(material, "uResolution", gl.getDrawingBufferSize(drawing));
@@ -82,7 +89,7 @@ export function RainGlass({ outside }: { outside: Scene }) {
   });
 
   return (
-    <mesh position={[WINDOW_CENTER[0], WINDOW_CENTER[1], WALL_Z - 0.06]} material={material}>
+    <mesh ref={pane} position={[WINDOW_CENTER[0], WINDOW_CENTER[1], WALL_Z - 0.06]} material={material}>
       <planeGeometry args={[WINDOW.x1 - WINDOW.x0, WINDOW.y1 - WINDOW.y0]} />
     </mesh>
   );

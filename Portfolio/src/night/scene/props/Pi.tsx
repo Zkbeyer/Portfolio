@@ -150,45 +150,45 @@ export function Pi({ focused = false }: { focused?: boolean }) {
           <Matte color={LID} roughness={0.5} />
         </RoundedBox>
         <StaticMerge>
-        {/* fan grille on the lid */}
-        <mesh position={[0.012, CASE.h + 0.0006, -0.004]} rotation={[-Math.PI / 2, 0, 0]}>
-          <ringGeometry args={[0.012, 0.022, 24]} />
-          <Matte color="#CFC4B3" roughness={0.6} />
-        </mesh>
-        <mesh position={[0.012, CASE.h + 0.0005, -0.004]} rotation={[-Math.PI / 2, 0, 0]}>
-          <circleGeometry args={[0.012, 20]} />
-          <Matte color={PORT} />
-        </mesh>
-        {[-2, -1, 0, 1, 2].map((i) => (
-          <mesh key={i} position={[0.012 + i * 0.004, CASE.h + 0.001, -0.004]}>
-            <boxGeometry args={[0.0016, 0.001, 0.024]} />
-            <Matte color={LID} />
+          {/* fan grille on the lid */}
+          <mesh position={[0.012, CASE.h + 0.0006, -0.004]} rotation={[-Math.PI / 2, 0, 0]}>
+            <ringGeometry args={[0.012, 0.022, 24]} />
+            <Matte color="#CFC4B3" roughness={0.6} />
           </mesh>
-        ))}
-        {[-0.027, -0.011, 0.005, 0.021].map((px, i) => (
-          <group key={px} position={[px, 0.016, CASE.d / 2]}>
-            <mesh>
-              <boxGeometry args={[0.014, 0.015, 0.006]} />
-              <Matte color="#dddcd3" metalness={0.8} roughness={0.29} />
+          <mesh position={[0.012, CASE.h + 0.0005, -0.004]} rotation={[-Math.PI / 2, 0, 0]}>
+            <circleGeometry args={[0.012, 20]} />
+            <Matte color={PORT} />
+          </mesh>
+          {[-2, -1, 0, 1, 2].map((i) => (
+            <mesh key={i} position={[0.012 + i * 0.004, CASE.h + 0.001, -0.004]}>
+              <boxGeometry args={[0.0016, 0.001, 0.024]} />
+              <Matte color={LID} />
             </mesh>
-            <mesh position={[0, 0, 0.0032]}>
-              <boxGeometry args={[0.011, 0.011, 0.0006]} />
-              <Matte color={PORT} />
-            </mesh>
-            <mesh position={[0, 0.0025, 0.0036]}>
-              <boxGeometry args={[0.01, 0.002, 0.001]} />
-              <Matte color={i < 2 ? "#507db8" : "#b3ad9d"} />
-            </mesh>
-          </group>
-        ))}
-        <mesh position={[0.045, 0.017, 0.05]}>
-          <boxGeometry args={[0.023, 0.019, 0.006]} />
-          <Matte color="#bdb9ad" metalness={0.7} roughness={0.3} />
-        </mesh>
-        <mesh position={[0.045, 0.017, 0.0532]}>
-          <planeGeometry args={[0.018, 0.015]} />
-          <Matte color={PORT} />
-        </mesh>
+          ))}
+          {[-0.027, -0.011, 0.005, 0.021].map((px, i) => (
+            <group key={px} position={[px, 0.016, CASE.d / 2]}>
+              <mesh>
+                <boxGeometry args={[0.014, 0.015, 0.006]} />
+                <Matte color="#dddcd3" metalness={0.8} roughness={0.29} />
+              </mesh>
+              <mesh position={[0, 0, 0.0032]}>
+                <boxGeometry args={[0.011, 0.011, 0.0006]} />
+                <Matte color={PORT} />
+              </mesh>
+              <mesh position={[0, 0.0025, 0.0036]}>
+                <boxGeometry args={[0.01, 0.002, 0.001]} />
+                <Matte color={i < 2 ? "#507db8" : "#b3ad9d"} />
+              </mesh>
+            </group>
+          ))}
+          <mesh position={[0.045, 0.017, 0.05]}>
+            <boxGeometry args={[0.023, 0.019, 0.006]} />
+            <Matte color="#bdb9ad" metalness={0.7} roughness={0.3} />
+          </mesh>
+          <mesh position={[0.045, 0.017, 0.0532]}>
+            <planeGeometry args={[0.018, 0.015]} />
+            <Matte color={PORT} />
+          </mesh>
         </StaticMerge>
         {/* status LED */}
         <mesh position={[-0.048, 0.017, CASE.d / 2 + 0.002]} material={led}>

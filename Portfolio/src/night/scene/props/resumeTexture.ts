@@ -1,3 +1,4 @@
+import { births } from "../../trend/replay";
 import { CanvasTexture, SRGBColorSpace } from "three";
 import { experience, person, projects } from "../../../content/site";
 import { PALETTE } from "../../palette";
@@ -58,6 +59,16 @@ export function resumeTexture(page: 0 | 1) {
       title(project.name, 105 + i * 83);
       text(project.tagline, 132 + i * 83);
     });
+    // A pencilled clue to the archived round on the adjacent monitor.
+    ctx.save();
+    ctx.translate(241, 104);
+    ctx.rotate(-0.06);
+    ctx.strokeStyle = "#176452";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    births.forEach((n, i) => ctx.lineTo(i * 3.25, -n / 1800));
+    ctx.stroke();
+    ctx.restore();
     // A hand-drawn miniature of the measured report-load improvement.
     label("Garmin   /   Report load time", 354);
     for (const [i, seconds] of [33, 1.6].entries()) {

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
-import { drawTrend, LOOP } from "./replay";
+import { births, drawTrend, LOOP } from "./replay";
 import "./showcase.css";
 
 function ArchiveReplay() {
@@ -57,6 +57,29 @@ function ArchiveReplay() {
   );
 }
 
+function NotebookQuestion() {
+  const [answer, setAnswer] = useState<number | null>(null);
+  const peak = Math.max(...births);
+  const options = [30_000, 63_000, 82_000];
+  const correct = Math.round(peak / 1000) * 1000;
+  return (
+    <details className="tl-notebook">
+      <summary>Recognize the curve in the notebook?</summary>
+      <p>It’s the first Trendlines puzzle. At the highest point on this chart, roughly how many US baby girls were named Jennifer per year?</p>
+      <div role="group" aria-label="Estimate the peak">
+        {options.map(n => (
+          <button key={n} type="button" aria-pressed={answer === n} onClick={() => setAnswer(n)}>
+            {n.toLocaleString("en-US")}
+          </button>
+        ))}
+      </div>
+      <p role="status">{answer !== null && (answer === correct
+        ? "Exactly. The chart peaks near 63,000 in the early 1970s."
+        : answer < correct ? "Higher. Look at the top grid line in the replay." : "Lower. The peak is just above 60,000.")}</p>
+    </details>
+  );
+}
+
 export function TrendShowcase() {
   return (
     <div className="tl-story">
@@ -81,6 +104,7 @@ export function TrendShowcase() {
           <summary>What if the score request arrives twice?</summary>
           <p>The Go service recognizes a repeat submission from the same installation for that day. It returns the original player number instead of counting another finish in SQLite.</p>
         </details>
+        <NotebookQuestion />
       </div>
     </div>
   );

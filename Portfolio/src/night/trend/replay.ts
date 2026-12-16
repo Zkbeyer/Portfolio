@@ -1,6 +1,6 @@
 // Public puzzle #1, round 1. US Social Security Administration via TidyTuesday.
 // This is a local illustration. No player data, tracking or requests to the game.
-const births = [
+export const births = [
   2888.5, 3451, 4045.5, 5094, 6057.5, 8253.5, 11369, 14083, 18224, 30276, 51470.5,
   63027.5, 60648.5, 59219, 56520.5, 57712.5, 55728.5, 46605.5, 34442, 25941,
   21449, 16783.5, 13343, 11783, 10651, 9154, 8050.5, 6188.5, 4957.5, 3388.5,

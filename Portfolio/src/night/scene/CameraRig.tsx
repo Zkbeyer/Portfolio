@@ -77,7 +77,12 @@ export function CameraRig() {
     const portraitDolly = focus ? 0 : shift * 1.65;
     desiredLook.current.set(shot.target[0] + shift, shot.target[1], shot.target[2]);
     desiredPos.current.set(shot.position[0] + px + shift, shot.position[1] + py, shot.position[2] + portraitDolly);
-    if (focus) desiredPos.current.sub(desiredLook.current).multiplyScalar(focus === "trend" ? 1 : closeUpPullback.current).add(desiredLook.current);
+    if (focus) {
+      // Portrait subjects need less horizontal clearance than the two-monitor array.
+      const scale = focus === "trend" ? -0.16 : focus === "pi" || focus === "plane" ? 0.56 : 1;
+      const pullback = 1 + (closeUpPullback.current - 1) * scale;
+      desiredPos.current.sub(desiredLook.current).multiplyScalar(pullback).add(desiredLook.current);
+    }
 
     // Reduced motion: snap instead of easing.
     const lambda = reduced ? 1e3 : focus ? 5.4 : 4.4;

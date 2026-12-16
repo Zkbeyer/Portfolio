@@ -1,3 +1,5 @@
+import { washi } from "../textures";
+import { useDisposable } from "../../hooks/useDisposable";
 import { Leaves } from "./Leaves";
 import { useMemo } from "react";
 import { RoundedBox } from "@react-three/drei";
@@ -84,6 +86,7 @@ const TIERS = [
 
 export function PaperFloorLamp() {
   const [x, , z] = LAMP.pos;
+  const paper = useDisposable(washi, []);
   return (
     <group>
       {/* slim black stem on a three-leg base */}
@@ -100,14 +103,9 @@ export function PaperFloorLamp() {
         <group key={t.y} position={[x, t.y, z]}>
           <mesh>
             <cylinderGeometry args={[t.r * 0.92, t.r * 0.92, t.h, 28, 1, true]} />
-            <meshStandardMaterial color="#EBD6B4" emissive="#FFB570" emissiveIntensity={0.6} roughness={0.95} side={2} />
+            <meshStandardMaterial color="#EBD6B4" map={paper} emissiveMap={paper} emissive="#FFBD83"
+              emissiveIntensity={0.96} roughness={0.95} side={2} />
           </mesh>
-          {[-0.5, -0.25, 0, 0.25, 0.5].map((f) => (
-            <mesh key={f} position={[0, f * t.h, 0]} rotation={[Math.PI / 2, 0, 0]}>
-              <torusGeometry args={[t.r * 0.925, 0.0018, 4, 28]} />
-              <meshStandardMaterial color="#B98A55" emissive="#7A4A20" emissiveIntensity={0.4} roughness={0.9} />
-            </mesh>
-          ))}
         </group>
       ))}
       <pointLight position={[x, TIERS[1].y, z + 0.05]} color={PALETTE.lamp} intensity={0.35} distance={2.4} decay={2} />

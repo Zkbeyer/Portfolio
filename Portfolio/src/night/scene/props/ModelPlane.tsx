@@ -10,7 +10,7 @@ const BODY = "#E9E1D2";
 const CHROME = "#C9C6BF";
 
 /**
- * Vintage tin model plane on a little stand on the window sill (→ airfield study, "the day job").
+ * Vintage tin model plane on a little stand on the window sill (airfield study).
  * The propeller idles slowly and spins up on hover/focus. The real plane outside is just an easter egg now.
  */
 export function ModelPlane({ active = false }: { active?: boolean }) {

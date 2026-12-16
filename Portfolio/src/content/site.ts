@@ -151,7 +151,6 @@ export const projects: Project[] = [
       "Sketch how a statistic changed and compare your line with the real data. I built the daily puzzle pipeline in Python, the game in Svelte and a Go service that stores scores in SQLite.",
     stack: ["Svelte", "TypeScript", "Go", "SQLite", "Python", "Cloudflare"],
     status: "live",
-    image: asset("projects/trendlines/1.webp"),
     links: [{ label: "play", href: "https://playtrendlines.com" }],
   },
   {
