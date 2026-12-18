@@ -150,7 +150,7 @@ export function Monitor({ active = false, mode = "code" }: { active?: boolean; m
   const focus = useFocus();
   const reduced = usePrefersReducedMotion();
   const lastFrame = useRef(-1);
-  const replay = useScreenMaterial(() => makeScreen<number>(560, 955, drawTrend, 9));
+  const replay = useScreenMaterial(() => makeScreen<number>(560, 955, (ctx, t) => drawTrend(ctx, t, "#f5c400"), 9));
   const cursor = useProjectCursor();
   const playlist = useScreenMaterial(() => playlistScreen(cursor));
   const detail = useScreenMaterial(() => detailScreen(cursor));

@@ -108,7 +108,7 @@ export function PaperFloorLamp() {
           </mesh>
         </group>
       ))}
-      <pointLight position={[x, TIERS[1].y, z + 0.05]} color={PALETTE.lamp} intensity={0.35} distance={2.4} decay={2} />
+      <pointLight position={[x, TIERS[1].y, z + 0.05]} color={PALETTE.lamp} intensity={0.19} distance={2.4} decay={2} />
     </group>
   );
 }

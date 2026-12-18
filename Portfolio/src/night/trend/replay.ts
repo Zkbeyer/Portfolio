@@ -10,14 +10,14 @@ const guess = [
   3,4,7,10,12,14,18,23,26,28,31,35,40,45,51,54,50,42,37,33,26,22,17,12,11,10,9,7,7,6,6,5,5,4,
 ].map(v => v * 1000);
 const ink = "#111111";
-const field = "#3fd18f";
+
 const fraction = (v: number) => Math.max(0, Math.min(1, v));
 const x = (i: number) => 70 + i * 14;
 const y = (v: number) => 662 - v * 0.00535;
 export const LOOP = 12;
 
 /** Paint a 560 × 955 monitor. The fully revealed frame is at 9 seconds. */
-export function drawTrend(c: CanvasRenderingContext2D, seconds: number) {
+export function drawTrend(c: CanvasRenderingContext2D, seconds: number, field = "#3fd18f") {
   const t = seconds % LOOP;
   const progress = fraction((t - 0.3) / 4.6);
   const reveal = fraction((t - 6) / 2.1);

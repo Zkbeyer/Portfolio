@@ -32,12 +32,12 @@ void main() {
   vec2 p = vUv * 2.0 - 1.0;
   float r = length(p);
   // projected disc: hot core → orange → deep red rim, soft edge, faint outer halo
-  float disc = smoothstep(0.97, 0.93, r); // crisp edge like a real projector lens
+  float disc = 1.0 - smoothstep(0.91, 0.96, r); // crisp edge like a real projector lens
   vec3 col = mix(uCore, uMid, smoothstep(0.0, 0.55, r));
   col = mix(col, uEdge, smoothstep(0.5, 0.95, r));
   // the lens' horizontal gradient: lighter at the top like a real sunset lamp
   col *= 0.85 + 0.25 * vUv.y;
-  float halo = exp(-pow(max(r - 0.9, 0.0) * 4.0, 2.0)) * 0.35 * (1.0 - disc);
+  float halo = (1.0 - smoothstep(0.93, 1.0, r)) * 0.35 * (1.0 - disc);
   float breathe = 0.97 + 0.03 * sin(uTime * 0.6);
   gl_FragColor = vec4(col * (disc + halo) * breathe, 1.0);
 }
@@ -57,8 +57,8 @@ function SunsetLamp() {
         depthWrite: false,
         toneMapped: false,
         uniforms: {
-          uCore: { value: new Color("#FFB070").multiplyScalar(1.5) },
-          uMid: { value: new Color(PALETTE.accent).multiplyScalar(1.3) },
+          uCore: { value: new Color("#FFB070").multiplyScalar(0.78) },
+          uMid: { value: new Color(PALETTE.accent).multiplyScalar(0.65) },
           uEdge: { value: new Color("#7A1A10") },
           uTime: { value: 0 },
         },
@@ -184,7 +184,7 @@ function MushroomLamp() {
         <circleGeometry args={[0.085, 32]} />
         <meshBasicMaterial color={new Color("#FFC08A").multiplyScalar(2)} toneMapped={false} side={2} />
       </mesh>
-      <pointLight position={[0, 0.1, 0.06]} color="#FF8A4A" intensity={0.63} distance={1.4} decay={2} />
+      <pointLight position={[0, 0.1, 0.06]} color="#FF8A4A" intensity={0.32} distance={1.4} decay={2} />
     </group>
   );
 }
@@ -215,7 +215,7 @@ function BiasGlow() {
         depthWrite: false,
         toneMapped: false,
         uniforms: {
-          uColor: { value: new Color("#96c1de").multiplyScalar(0.19) },
+          uColor: { value: new Color("#96c1de").multiplyScalar(0.095) },
           uAspect: { value: new Vector2(size[0] / size[1], 1) },
         },
       }),
