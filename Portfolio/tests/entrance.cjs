@@ -4,14 +4,14 @@ const { chromium } = require("playwright"),
 const out = process.argv[2] || "results";
 fs.mkdirSync(out, { recursive: true });
 (async () => {
-  const browser = await chromium.launch({
-    args: ["--single-process", "--no-zygote", "--enable-unsafe-swiftshader"],
-  });
-  try {
-    for (const [id, width, height] of [
-      ["desktop", 1440, 900],
-      ["mobile", 390, 844],
-    ]) {
+  for (const [id, width, height] of [
+    ["desktop", 1440, 900],
+    ["mobile", 390, 844],
+  ]) {
+    const browser = await chromium.launch({
+      args: ["--single-process", "--no-zygote", "--enable-unsafe-swiftshader"],
+    });
+    try {
       const p = await browser.newPage({ viewport: { width, height }, isMobile: id === "mobile" });
       let unblock;
       const gate = new Promise((resolve) => {
@@ -30,8 +30,8 @@ fs.mkdirSync(out, { recursive: true });
         unblock();
         await p.close();
       }
+    } finally {
+      await browser.close();
     }
-  } finally {
-    await browser.close();
   }
 })();
