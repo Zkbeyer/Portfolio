@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { ANCHORS, type Vec3 } from "./layout";
 
-export type FocusId = "trend" | "monitor" | "pi" | "plane" | "telescope" | "notebook" | "cassette";
+export type FocusId = "books" | "trend" | "monitor" | "pi" | "plane" | "telescope" | "notebook" | "cassette";
 
 export type CameraShot = { position: Vec3; target: Vec3 };
 
@@ -10,6 +10,7 @@ export const BASE_SHOT: CameraShot = { position: [0.05, 1.42, 3.2], target: [0.0
 
 /** Close-up for each interactive object (the "look closer" step; a second click opens its detail panel). */
 export const SHOTS: Record<FocusId, CameraShot> = {
+  books: { position: [-1.98, 2.09, -0.74], target: [-2.09, 1.99, -1.45] },
   trend: { position: [-0.42, 1.22, -0.15], target: ANCHORS.monitor2Screen },
   monitor: { position: [-0.3, 1.2, -0.03], target: [-0.3, 1.17, -1.34] }, // close enough to read the playlist
   pi: { position: [-1.4, 2.07, -1.01], target: [-1.395, 1.934, -1.45] }, // the Pi, its status display and the sticky note

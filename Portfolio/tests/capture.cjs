@@ -56,6 +56,7 @@ fs.mkdirSync(out, { recursive: true });
         "telescope",
         "notebook",
         "cassette",
+        "books",
       ].entries()) {
         if (mobile && i < 6) {
           await p.locator(".night-subs__explore").tap();

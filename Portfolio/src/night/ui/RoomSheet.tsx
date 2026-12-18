@@ -72,7 +72,7 @@ export function RoomSheet({ open, onClose, still = false }: { open: boolean; onC
             </li>
           ))}
         </ul>
-        <button type="button" className="night-sheet__career" onClick={() => { onClose(); goToPanel("work"); }}>Experience · Garmin ↗</button>
+        <button type="button" className="night-sheet__career" onClick={() => { onClose(); goToPanel("work"); }}>Work · Garmin ↗</button>
         <button type="button" className="night-sheet__close" onClick={onClose}>
           Close
         </button>

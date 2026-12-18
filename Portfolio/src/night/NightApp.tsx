@@ -9,7 +9,7 @@ import { CanvasBoundary } from "./ui/CanvasBoundary";
 import { initAudioEngine } from "./audio/engine";
 import { SiteNav } from "./ui/SiteNav";
 import { Subtitles } from "./ui/Subtitles";
-import { HERO_META, HERO_ROLE, INTRO_LINES } from "./ui/copy";
+import { HERO_META, HERO_ROLE } from "./ui/copy";
 import { DetailPanel } from "./ui/DetailPanel";
 import { ScrollCue, Tracks } from "./ui/Tracks";
 import { closePanel, getPanel, isPanelId, usePanel } from "./ui/panelStore";
@@ -69,7 +69,6 @@ export default function NightApp() {
           </div>
           <SiteNav />
         </header>
-        <p className="sr-only">{INTRO_LINES.join(" ")}</p>
         <Subtitles still={!room} />
         <ScrollCue />
       </section>

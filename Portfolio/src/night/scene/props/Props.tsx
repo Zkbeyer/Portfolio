@@ -24,7 +24,8 @@ import { Dimmable } from "../LightDriver";
 const offset = (a: Vec3, dx: number, dy: number, dz: number): Vec3 => [a[0] + dx, a[1] + dy, a[2] + dz];
 
 // Generous hit boxes around each interactive prop (world space, see layout.ts).
-const HIT: Record<"trend" | "monitor" | "pi" | "notebook" | "cassette" | "telescope" | "plane", HitBox> = {
+const HIT: Record<"books" | "trend" | "monitor" | "pi" | "notebook" | "cassette" | "telescope" | "plane", HitBox> = {
+  books: { center: offset(ANCHORS.books, 0, 0.12, 0), size: [0.45, 0.28, 0.23] },
   monitor: { center: ANCHORS.monitorScreen, size: [0.85, 0.58, 0.19] },
   trend: { center: ANCHORS.monitor2Screen, size: [0.41, 0.66, 0.22] },
   pi: { center: offset(ANCHORS.pi, -0.09, 0.05, 0), size: [0.42, 0.2, 0.2] }, // Pi + its status display
@@ -46,6 +47,9 @@ export function Props() {
 
   return (
     <group>
+      <Hotspot id="books" hit={HIT.books} labelAt={offset(ANCHORS.books, 0, 0.35, 0)}>
+        <StaticMerge><Books /></StaticMerge>
+      </Hotspot>
       <Hotspot id="monitor" hit={HIT.monitor} labelAt={offset(ANCHORS.monitorScreen, 0, 0.34, 0)}>
         <Monitor active={monitorActive} mode={focus === "monitor" ? "projects" : "code"} />
       </Hotspot>
@@ -75,7 +79,6 @@ export function Props() {
         <Dimmable group="desk">
           <Lamp />
         </Dimmable>
-        <Books />
         <RecordConsole />
         <Decor />
         <AccentChair />

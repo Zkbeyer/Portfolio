@@ -249,7 +249,7 @@ body {
   }
 }
 
-/* narrow screens: the room carries the sections (P7 adds a bottom sheet); keep resume + sound */
+/* The remaining destinations are available through Look around. */
 @media (max-width: 760px) {
   .night-top {
     gap: 12px;
@@ -258,7 +258,7 @@ body {
     gap: 14px;
     padding-top: 0;
   }
-  .night-nav__section:not(:focus-within) {
+  .night-nav__section:not(:has(a[href="#work"])):not(:focus-within) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -315,8 +315,8 @@ body {
   line-height: 1;
   white-space: nowrap;
   color: var(--ns-cream);
-  opacity: 0;
-  text-shadow: 0 1px 2px rgba(20, 14, 8, 0.9), 0 0 10px rgba(20, 14, 8, 0.6);
+  opacity: .94;
+  text-shadow: 0 1px 2px #080504, 0 0 5px #080504, 0 1px 2px rgba(20, 14, 8, 0.9), 0 0 10px rgba(20, 14, 8, 0.6);
   transform: rotate(-3deg);
   transition: opacity 180ms ease, color 180ms ease, transform 220ms ease;
 }
@@ -354,18 +354,6 @@ body {
   /* film-subtitle legibility without the heavy outline */
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 18px rgba(0, 0, 0, 0.55);
   animation: night-sub-in 320ms ease-out both;
-}
-
-/* second intro line = the interaction hint, set small in mono */
-.night-subs__lines.is-intro p:nth-child(2) {
-  margin-top: 10px;
-  font-family: var(--ns-font-mono);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ns-lamp);
-  animation-delay: 0.2s;
 }
 
 .night-subs__actions {
@@ -1189,14 +1177,7 @@ html.night-panel-open body {
     align-items: center;
     gap: 8px;
   }
-  /* the sheet lists the objects; the hint line would just repeat it */
-  .night-subs__lines.is-intro p:nth-child(2) {
-    display: none;
-  }
-  /* handwritten labels clip at the edges of a portrait crop; the sheet carries them */
-  .night-label {
-    display: none;
-  }
+  .night-label { font-size: 17px; }
   .night-scroll {
     display: none;
   }
@@ -1321,14 +1302,10 @@ html.night-panel-open body {
 }
 .night-nav a, .night-nav button, .night-top__id { text-shadow: 0 1px 6px #100d09; }
 .night-nav .night-nav__cta { color: #ffddb4; border-color: #ffddb480; }
-.night-label { opacity: 0; }
-.night-label.is-active { opacity: 1; }
-.night-label[data-hotspot="monitor"], .night-label[data-hotspot="plane"] { opacity: .92; }
 .night-subs__lines { min-height: 2.7em; display: grid; align-content: end; }
-.night-subs__lines.is-intro p:nth-child(2) { margin-top: 4px; }
+
 .night-subs[data-view="trend"] .night-subs__lines { display: none; }
-.studio-featured { display: flex; gap: 28px; pointer-events: auto; }
-.studio-featured button, .night-sheet__career {
+.night-sheet__career {
   font: 550 16px var(--ns-font-body);
   color: #fff2e0;
   cursor: pointer;
@@ -1338,8 +1315,7 @@ html.night-panel-open body {
   border: none;
   border-bottom: 1px solid #f2c6987a;
 }
-.studio-featured button span { font: 12px var(--ns-font-mono); color: var(--ns-lamp); margin-right: 6px; }
-.studio-featured button:hover, .night-sheet__career { color: var(--ns-lamp); border-color: currentColor; }
+.night-sheet__career { color: var(--ns-lamp); border-color: currentColor; }
 .night :focus-visible { outline: 3px solid #ffc48d; outline-offset: 4px; }
 .night .tl-lead :focus-visible { outline-color: #222; }
 .night-sheet { padding: 0; border: none; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; }
@@ -1368,7 +1344,13 @@ html:has(.night-sheet[open]) { overflow: hidden; }
 @media (max-width: 760px) {
   .night-top { padding: 22px 16px 70px; flex-wrap: nowrap; }
   .night-top__id { min-width: 0; }
-  .night-nav ul { gap: 8px; }
+  .night-nav ul { gap: 8px; position: relative; }
+  .night-nav__section:has(a[href="#work"]) {
+    position: absolute;
+    top: 46px;
+    right: 0;
+  }
+  .night-nav a[href="#work"] { min-width: 44px; justify-content: center; }
   .night-nav .night-nav__cta { padding-inline: 10px; }
   .night-top__id h1 { font-size: clamp(21px, 6.6vw, 33px); }
   .night-top__meta { letter-spacing: 0.02em; font-size: 10px; text-wrap: balance; }
@@ -1379,8 +1361,6 @@ html:has(.night-sheet[open]) { overflow: hidden; }
   .night-subs__back { padding: 9px 12px; }
   .night-subs__back kbd { display: none; }
   .night-subs__explore { margin-top: 10px; background: #ffce97; color: #1a140f; }
-  .studio-featured { gap: 18px; }
-  .studio-featured button { font-size: 14px; }
   .night-panel { padding: 0; }
   .night-panel__sheet { border: 0; min-height: 100svh; border-radius: 0; padding: 18px 16px 42px; }
   .night-panel__back { margin: 0 0 16px; float: none; }

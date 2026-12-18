@@ -6,6 +6,7 @@ const base = new URL(process.env.BASE_URL || "http://127.0.0.1:4180/Portfolio/")
 const url = new URL("?hour=2&perf", base).href;
 const args = ["--single-process", "--no-zygote", "--enable-unsafe-swiftshader"];
 const points = {
+  books: [-2.1, 2, -1.45],
   monitor: [-0.6, 1.15, -1.34],
   trend: [0.1, 1.2, -1.3],
   plane: [1.74, 1.08, -1.5],
@@ -91,6 +92,9 @@ async function run(mode) {
       await p.locator("main").innerText(),
       /DataAnnotation|k3s|lights on|lights off|light switch/i,
     );
+    const work = p.getByRole("link", { name: "Work", exact: true });
+    assert((await work.boundingBox())?.width >= 30, "Work link visible in the header");
+    assert.equal(await p.locator(".studio-featured, .night-subs__lines").count(), 0);
     await checkWidth();
     if (mode === "fallback") {
       await p.locator(".night-hero__stage[style*=poster]").waitFor();
@@ -114,6 +118,15 @@ async function run(mode) {
         });
       if (!touch) await p.waitForTimeout(1100);
       await frames();
+      const labels = await p.locator(".night-label").evaluateAll((items) =>
+        items.filter((item) => {
+          const box = item.getBoundingClientRect();
+          return box.width && box.left >= 0 && box.right <= innerWidth && Number(getComputedStyle(item).opacity) > 0.8;
+        }).map((item) => item.dataset.hotspot),
+      );
+      for (const key of touch ? ["monitor", "trend", "notebook"] : Object.keys(points)) {
+        assert(labels.includes(key), "visible object label for " + key);
+      }
       const first = await sample();
       assert(first.power > 0 && first.version >= 0, "illuminated room and replay texture");
       await press("l");
@@ -179,6 +192,10 @@ async function run(mode) {
         await panel.locator("li").filter({ hasText: "SQLite" }).waitFor();
         await panel.getByRole("button", { name: "Load a puzzle" }).click();
         await panel.locator("li").filter({ hasText: "Static JSON" }).waitFor();
+        await close();
+        await clickObject("books");
+        await open.click();
+        await panel.getByText("February 1, 2027", { exact: true }).waitFor();
         await close();
         await clickObject("telescope");
         await open.click();

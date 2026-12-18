@@ -8,7 +8,7 @@ import { openPanel, type PanelId } from "../ui/panelStore";
 import { playSfx, type Sfx } from "../audio/engine";
 
 /** The little sound each object makes when you look closer (only with sound on). */
-const FOCUS_SFX: Partial<Record<HotspotId, Sfx>> = { notebook: "paper", plane: "paper", pi: "beep", telescope: "ratchet", monitor: "keys" };
+const FOCUS_SFX: Partial<Record<HotspotId, Sfx>> = { books: "paper", notebook: "paper", plane: "paper", pi: "beep", telescope: "ratchet", monitor: "keys" };
 
 /**
  * Every clickable object in the room, shared by the 3D hotspots (scene/Hotspot.tsx), the subtitles
@@ -35,6 +35,14 @@ export type HotspotInfo = {
 };
 
 export const HOTSPOTS: Record<HotspotId, HotspotInfo> = {
+  books: {
+    id: "books",
+    label: "work",
+    hint: "My work at Garmin.",
+    focusHint: "From automated test equipment to aviation databases.",
+    openLabel: "Open work",
+    panel: "work",
+  },
   trend: {
     id: "trend",
     label: "Trendlines",
@@ -128,7 +136,7 @@ export function openFocused(id: HotspotId) {
 
 /** The object that leads to a panel (nav links and #hash deep links focus it behind the panel). */
 export function hotspotForPanel(panel: PanelId): HotspotId | null {
-  const targets: Record<PanelId, HotspotId | null> = { projects: "monitor", work: null, about: "telescope", homelab: "pi" };
+  const targets: Record<PanelId, HotspotId | null> = { projects: "monitor", work: "books", about: "telescope", homelab: "pi" };
   return targets[panel];
 }
 
